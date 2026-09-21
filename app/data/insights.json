@@ -1885,9 +1885,9 @@
     "category": "Trading Ideas",
     "categoryColor": "bg-indigo-600",
     "storyType": "Trade Update",
-    "title": "Gold: Tactical Downside, Medium-Term Long Bias",
-    "summary": "**Gold's retreat from $4,500 shifts the near-term bias lower, while the medium-term long thesis remains intact.**",
-    "fullContent": "**Gold's retreat from $4,500 shifts the near-term bias lower, while the medium-term long thesis remains intact.** The labor-market impulse started the pullback. Higher oil prices and inflation expectations have supported hawkish rate pricing; elevated yields, especially real yields, increase the opportunity cost of holding gold. The H1 61.8% retracement near $4,440–$4,450 is a resistance area, while the H4 61.8% level around $4,300 is the next downside reference if that area holds. Geopolitical risk can lift oil and yields, but a renewed safe-haven bid could support gold directly. We therefore see tactical downside risk within a medium-term bullish thesis. The October 14 CPI and October 27–28 FOMC will test whether the rates pressure persists or begins to unwind. This is a conditional scenario, not a reported execution.",
+    "title": "Gold: Oil Risk Favors a Tactical Pullback",
+    "summary": "**Oil-led geopolitical risk and hawkish rate pricing favor a tactical gold pullback, while the medium-term long thesis remains intact.**",
+    "fullContent": "**Oil-led geopolitical risk and hawkish rate pricing favor a tactical gold pullback, while the medium-term long thesis remains intact.** Gold has retraced from $4,500 following the labor-market repricing. The current geopolitical premium is centered on oil supply risk: higher crude revives inflation expectations, supports hawkish bond-market pricing and tightens financial conditions. In this regime, the rates response outweighs gold's usual safe-haven appeal. The H1 61.8% retracement near $4,440–$4,450 is the near-term resistance area; if it holds, the H4 61.8% level around $4,300 is the downside reference. The October 14 CPI and October 27–28 FOMC will test whether this tightening impulse persists. Our medium-term long thesis depends on oil-led inflation risk and hawkish pricing being absorbed, allowing rate pressure to ease. This is a conditional scenario, not a reported execution.",
     "chartPath": "/charts/Trading Execution/gold-flush-finds-61-8-support_2026-09-04.svg",
     "chartHeight": "760",
     "relatedIds": [
@@ -1898,9 +1898,9 @@
     ],
     "actionView": {
       "horizon": "Near term to medium term",
-      "stance": "Near-term downside risk remains, while the medium-term gold bias stays constructive if rates pressure eases.",
-      "catalyst": "October 14 CPI and October 27–28 FOMC; watch real yields, the dollar and geopolitical risk.",
-      "invalidation": "A sustained move above $4,450 with falling yields or renewed safe-haven demand would weaken the near-term downside case."
+      "stance": "Oil-led tightening favors near-term gold weakness; the medium-term long thesis strengthens as hawkish rate pricing eases.",
+      "catalyst": "October 14 CPI and October 27–28 FOMC; watch oil, inflation expectations, yields and the dollar.",
+      "invalidation": "A sustained recovery above $4,450 as oil-led rate pressure fades would weaken the near-term downside case."
     },
     "sources": [
       {
