@@ -1880,14 +1880,14 @@
   },
   {
     "id": 130,
-    "date": "04-09-2026",
-    "publishedAt": "2026-09-04T10:15-04:00",
+    "date": "21-09-2026",
+    "publishedAt": "2026-09-21T13:27-04:00",
     "category": "Trading Ideas",
     "categoryColor": "bg-indigo-600",
     "storyType": "Trade Update",
-    "title": "Gold Holds 61.8% Support After the Payroll Flush",
-    "summary": "**Gold's post-payroll selloff tested the 61.8% retracement and rebounded, creating a conditional re-entry setup rather than a confirmed long signal.**",
-    "fullContent": "**Gold's post-payroll selloff tested the 61.8% retracement and rebounded, creating a conditional re-entry setup rather than a confirmed long signal.** The Genesis intraday chart records an almost $100 high-to-low range in the initial five-minute bar, followed by a test near $4,365; the 61.8% retracement of the pre-release swing is approximately $4,370. This is a price response to the [hawkish labor impulse](/i/128) and [cross-asset repricing](/i/129), not proof that macro pressure has disappeared. As with the [late-July execution](/i/112.3), re-entry requires support to hold while DXY and front-end yields stabilize. We retain the [strategic gold bias](/i/120), but do not chase. This chart reconstructs the setup and does not assert a broker fill.",
+    "title": "Gold: Tactical Downside, Medium-Term Long Bias",
+    "summary": "**Gold's retreat from $4,500 shifts the near-term bias lower, while the medium-term long thesis remains intact.**",
+    "fullContent": "**Gold's retreat from $4,500 shifts the near-term bias lower, while the medium-term long thesis remains intact.** The labor-market impulse started the pullback. Higher oil prices and inflation expectations have supported hawkish rate pricing; elevated yields, especially real yields, increase the opportunity cost of holding gold. The H1 61.8% retracement near $4,440–$4,450 is a resistance area, while the H4 61.8% level around $4,300 is the next downside reference if that area holds. Geopolitical risk can lift oil and yields, but a renewed safe-haven bid could support gold directly. We therefore see tactical downside risk within a medium-term bullish thesis. The October 14 CPI and October 27–28 FOMC will test whether the rates pressure persists or begins to unwind. This is a conditional scenario, not a reported execution.",
     "chartPath": "/charts/Trading Execution/gold-flush-finds-61-8-support_2026-09-04.svg",
     "chartHeight": "760",
     "relatedIds": [
@@ -1897,16 +1897,25 @@
       120
     ],
     "actionView": {
-      "horizon": "Intraday to 2 weeks",
-      "stance": "Preserve the strategic long bias, but use the 61.8% rejection only as a conditional re-entry trigger.",
-      "catalyst": "Gold holding above the $4,360-$4,380 support zone as DXY and front-end yields lose momentum.",
-      "invalidation": "A decisive break below $4,360 accompanied by renewed dollar and 2-year yield strength."
+      "horizon": "Near term to medium term",
+      "stance": "Near-term downside risk remains, while the medium-term gold bias stays constructive if rates pressure eases.",
+      "catalyst": "October 14 CPI and October 27–28 FOMC; watch real yields, the dollar and geopolitical risk.",
+      "invalidation": "A sustained move above $4,450 with falling yields or renewed safe-haven demand would weaken the near-term downside case."
     },
     "sources": [
       {
         "label": "Reuters · Gold falls after strong August payrolls",
         "url": "https://www.reuters.com/world/india/gold-holds-ground-with-us-payrolls-data-radar-2026-09-04/"
+      },
+      {
+        "label": "BLS · CPI release calendar",
+        "url": "https://www.bls.gov/cpi/"
+      },
+      {
+        "label": "Federal Reserve · FOMC calendar",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
       }
-    ]
+    ],
+    "chartNote": "The chart shows the September 4 payroll reaction and earlier retracement. The updated H1 and H4 price levels are discussed in the text and are not plotted on this chart."
   }
 ]
