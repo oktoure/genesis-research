@@ -1880,14 +1880,14 @@
   },
   {
     "id": 130,
-    "date": "21-09-2026",
-    "publishedAt": "2026-09-21T13:27-04:00",
+    "date": "04-09-2026",
+    "publishedAt": "2026-09-04T10:15-04:00",
     "category": "Trading Ideas",
     "categoryColor": "bg-indigo-600",
     "storyType": "Trade Update",
-    "title": "Gold: Oil Risk Favors a Tactical Pullback",
-    "summary": "**Oil-led geopolitical risk and hawkish rate pricing favor a tactical gold pullback, while the medium-term long thesis remains intact.**",
-    "fullContent": "**Oil-led geopolitical risk and hawkish rate pricing favor a tactical gold pullback, while the medium-term long thesis remains intact.** Gold has retraced from $4,500 following the labor-market repricing. The current geopolitical premium is centered on oil supply risk: higher crude revives inflation expectations, supports hawkish bond-market pricing and tightens financial conditions. In this regime, the rates response outweighs gold's usual safe-haven appeal. The H1 61.8% retracement near $4,440–$4,450 is the near-term resistance area; if it holds, the H4 61.8% level around $4,300 is the downside reference. The October 14 CPI and October 27–28 FOMC will test whether this tightening impulse persists. Our medium-term long thesis depends on oil-led inflation risk and hawkish pricing being absorbed, allowing rate pressure to ease. This is a conditional scenario, not a reported execution.",
+    "title": "Gold: Oil Risk Extends the Pullback",
+    "summary": "**Oil-led inflation risk and hawkish bond pricing leave gold vulnerable near term, while the medium-term long thesis remains intact.**",
+    "fullContent": "**Oil-led inflation risk and hawkish bond pricing leave gold vulnerable near term, while the medium-term long thesis remains intact.** Gold has pulled back from $4,500 after the labor-market impulse. The current geopolitical premium is an oil-supply shock: higher crude risks lifting inflation expectations and keeping Fed pricing hawkish. If yields and the dollar remain firm, tighter financial conditions could continue to weigh on gold. The H1 retracement around $4,440–$4,450 marks near-term resistance, with the H4 $4,300 area the next downside reference. September 11 CPI and the September 15–16 FOMC are the next tests of that rates channel. Once the oil-driven inflation premium is absorbed and yields ease, the medium-term bullish case can reassert itself.",
     "chartPath": "/charts/Trading Execution/gold-flush-finds-61-8-support_2026-09-04.svg",
     "chartHeight": "760",
     "relatedIds": [
@@ -1896,12 +1896,6 @@
       112.3,
       120
     ],
-    "actionView": {
-      "horizon": "Near term to medium term",
-      "stance": "Oil-led tightening favors near-term gold weakness; the medium-term long thesis strengthens as hawkish rate pricing eases.",
-      "catalyst": "October 14 CPI and October 27–28 FOMC; watch oil, inflation expectations, yields and the dollar.",
-      "invalidation": "A sustained recovery above $4,450 as oil-led rate pressure fades would weaken the near-term downside case."
-    },
     "sources": [
       {
         "label": "Reuters · Gold falls after strong August payrolls",
@@ -1909,13 +1903,12 @@
       },
       {
         "label": "BLS · CPI release calendar",
-        "url": "https://www.bls.gov/cpi/"
+        "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
       },
       {
         "label": "Federal Reserve · FOMC calendar",
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
       }
-    ],
-    "chartNote": "The chart shows the September 4 payroll reaction and earlier retracement. The updated H1 and H4 price levels are discussed in the text and are not plotted on this chart."
+    ]
   }
 ]
