@@ -20,6 +20,7 @@ type Insight = {
   chartPath?: string;
   chartHeight?: string;
   chartNote?: string;
+  secondaryChart?: { path: string; caption: string };
   sources?: { label: string; url: string }[];
   relatedIds?: number[];
   actionView?: {
@@ -150,6 +151,7 @@ export default async function InsightPage({
   if (!post) return notFound();
 
   const chartSrc = normalizeSrc(post.chartPath);
+  const secondaryChart = post.secondaryChart;
   const relatedPosts = (post.relatedIds || [])
     .map(relatedId => (insights as Insight[]).find(candidate => candidate.id === relatedId))
     .filter((candidate): candidate is Insight => Boolean(candidate));
@@ -206,6 +208,12 @@ export default async function InsightPage({
             {renderInline((post.fullContent || post.summary || '').trim())}
           </p>
         </article>
+        {secondaryChart && (
+          <figure className="mt-6">
+            <ChartZoom src={normalizeSrc(secondaryChart.path) || secondaryChart.path} alt={secondaryChart.caption} />
+            <figcaption className="mt-2 text-xs text-slate-500">{secondaryChart.caption}</figcaption>
+          </figure>
+        )}
         {Boolean(post.sources?.length) && (
           <p className="mt-4 text-xs leading-relaxed text-slate-500">
             Sources: {post.sources!.map((source, index) => <React.Fragment key={source.url}>

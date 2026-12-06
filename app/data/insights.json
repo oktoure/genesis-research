@@ -1997,5 +1997,91 @@
         "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
       }
     ]
+  },
+  {
+    "id": 133,
+    "date": "27-11-2026",
+    "publishedAt": "2026-11-27T19:31-05:00",
+    "category": "Equities",
+    "categoryColor": "bg-purple-600",
+    "storyType": "Positioning",
+    "chartHeight": "700",
+    "title": "AI Selloff Sets Up a Tactical Equity Rebound",
+    "summary": "**The AI selloff has opened room for a tactical equity rebound, while tight financial conditions make a durable return to the highs harder to justify.**",
+    "fullContent": "**The AI selloff has opened room for a tactical equity rebound, while tight financial conditions make a durable return to the highs harder to justify.**\n\nThe S&P 500 and Nasdaq fell roughly 12% and 20% from their peaks at the worst of the selloff. Nvidia’s leadership turmoil was a catalyst in a market already vulnerable to [higher discount rates](/i/121) and rising doubts about the returns on AI investment. The economy had held up, but early signs of slowing made it harder to assume earnings would offset tighter financial conditions.\n\nStay with the bounce while it holds. A move back to the highs needs stronger AI leadership and easier financial conditions. If hiring or earnings deteriorate, scale back the tactical long.",
+    "chartPath": "/charts/Equities/ai-selloff-tactical-rebound_2026-11-27.svg",
+    "chartNote": "Archived view as of Nov. 27, 2026, before the December payroll release.",
+    "relatedIds": [
+      121,
+      105,
+      129
+    ],
+    "actionView": {
+      "horizon": "1–2 weeks",
+      "stance": "Maintain a tactical long while the rebound holds, and avoid adding exposure on the assumption that equities will revisit their highs.",
+      "catalyst": "Stabilizing AI leadership and easing financial conditions.",
+      "invalidation": "The rebound rolls over as hiring or earnings expectations weaken, or yields resume climbing."
+    },
+    "sources": [
+      {
+        "label": "Reuters · Nvidia leadership and AI market volatility",
+        "url": "https://www.investing.com/news/economy-news/wall-st-futures-dip-as-chip-stocks-cool-after-nvidiafueled-rally-5047567"
+      },
+      {
+        "label": "Reuters · November AI selloff",
+        "url": "https://www.kitco.com/news/off-the-wire/2026-11-25/nasdaq-sinks-about-4-ai-rout-fresh-trump-tariffs-spook-wall-st"
+      },
+      {
+        "label": "Federal Reserve · October policy statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "date": "06-12-2026",
+    "publishedAt": "2026-12-06T17:16-05:00",
+    "category": "Equities",
+    "categoryColor": "bg-purple-600",
+    "storyType": "Positioning",
+    "chartHeight": "700",
+    "title": "The Equity Rebound Faces a Growth Test",
+    "summary": "**The equity rebound is losing momentum as softer payrolls pull stocks and Treasury yields lower together, leaving growth risk as the next test for equities.**",
+    "fullContent": "**The equity rebound is losing momentum as softer payrolls pull stocks and Treasury yields lower together, leaving growth risk as the next test for equities.**\n\nThe [tactical rebound](/i/133) narrowed the S&P 500 and Nasdaq drawdowns to roughly 5% and 12% before Friday. Nvidia lagged, and renewed AI weakness compounded the [payroll miss](/i/131). The S&P 500 and 10-year yield fell together, consistent with the chart’s positive equity–yield correlation. If growth weakens further, yields can fall as earnings expectations deteriorate, leaving equities under pressure.\n\nDecember seasonality can help. With a quarter-point Fed hike largely priced, the bigger test is whether 2027 guidance eases the pressure from [high real yields](/i/132). Trim tactical equity longs while AI leadership remains weak. Gold is a potential hedge if real yields and the dollar ease.",
+    "chartPath": "/charts/Equities/stocks-yields-growth-risk_2026-12-04.svg",
+    "secondaryChart": {
+      "path": "/charts/Equities/equity-rebound-drawdown-update_2026-12-04.svg",
+      "caption": "The rebound from the November lows and Friday’s giveback"
+    },
+    "relatedIds": [
+      133,
+      131,
+      132,
+      129
+    ],
+    "actionView": {
+      "horizon": "1–3 weeks",
+      "stance": "Trim tactical equity longs. Consider gold as a hedge if real yields and the dollar ease.",
+      "catalyst": "The Fed’s 2027 rate guidance and the equity response to the next growth and inflation data.",
+      "invalidation": "AI leadership and equity breadth recover while equities hold gains through softer growth data."
+    },
+    "sources": [
+      {
+        "label": "Associated Press · Dec. 4 equity and Treasury reaction",
+        "url": "https://apnews.com/article/3bc4ddd96bd53fd0f3b81dafae86ad06"
+      },
+      {
+        "label": "Reuters · Nvidia and the Dec. 4 market reaction",
+        "url": "https://www.fidelity.com/news/article/default/202612041044RTRSNEWSCOMBINED_L1N47F0GJ_1"
+      },
+      {
+        "label": "BLS · November employment report",
+        "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+      },
+      {
+        "label": "Reuters · Fed expectations after payrolls",
+        "url": "https://d2233.cms.socastsrm.com/2026/12/04/fed-seen-sticking-to-rate-hike-next-week/"
+      }
+    ]
   }
 ]
