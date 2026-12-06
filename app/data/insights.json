@@ -1958,5 +1958,23 @@
         "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
       }
     ]
+  },
+  {
+    "id": 132,
+    "date": "06-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "Labor Market Cracks — Hawkish Fed Pricing at Risk",
+    "summary": "**Nonfarm payrolls turned negative, missing expectations by more than 80,000, while the decline in unemployment was driven by lower labor force participation rather than improving employment conditions.**",
+    "fullContent": "**Nonfarm payrolls turned negative, missing expectations by more than 80,000, while the decline in unemployment was driven by lower labor force participation rather than improving employment conditions.**\n\nThe deterioration in labor market fundamentals, alongside retreating inflation expectations, increasingly challenges the case for further monetary tightening. While a 25bps hike remains on the table, the probability of a more aggressive 50bps move should diminish as downside growth risks accumulate.\n\nFurther labor market weakness could unwind hawkish policy expectations, putting greater downward pressure on front-end yields and favoring bull steepening of the 2s10s curve.\n\nShould growth deterioration become the dominant macro driver, equities and Treasury yields could decline simultaneously, reinforcing a positive equity–yield correlation as markets shift from inflation concerns toward growth risks.",
+    "chartPath": "/charts/Story Line/labor-market-cracks-hawkish-fed-pricing-at-risk_2026-12-06.svg",
+    "chartHeight": "700",
+    "publishedAt": "2026-12-06T15:01-05:00",
+    "storyType": "Financial Conditions",
+    "relatedIds": [
+      131,
+      128,
+      119
+    ]
   }
 ]
