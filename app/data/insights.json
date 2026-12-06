@@ -1910,5 +1910,18 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
       }
     ]
+  },
+  {
+    "id": 131,
+    "date": "05-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "Rising Real Yields — Disinflation Meets Financial Tightening",
+    "summary": "**Nominal yields are rising despite falling inflation expectations, indicating that higher real yields are driving the repricing and tightening financial conditions without a renewed inflation impulse. The distinction is fundamental because the source of rising yields determines their implications for the economy. Higher real yields can reflect stronger productivity and potential growth, but they can also result from restrictive monetary policy, fiscal concerns or a rising real term premium. If growth expectations deteriorate simultaneously, the economy faces a more adverse configuration in which disinflation coincides with an increasing real cost of capital. This raises the risk of weaker consumption, declining investment and equity valuation compression, while reducing the opportunity-cost appeal of gold. The key risk is that financial conditions tighten faster than inflation moderates, turning disinflation from a supportive macro development into a source of economic weakness.**",
+    "fullContent": "**Nominal yields are rising despite falling inflation expectations, indicating that higher real yields are driving the repricing and tightening financial conditions without a renewed inflation impulse. The distinction is fundamental because the source of rising yields determines their implications for the economy. Higher real yields can reflect stronger productivity and potential growth, but they can also result from restrictive monetary policy, fiscal concerns or a rising real term premium. If growth expectations deteriorate simultaneously, the economy faces a more adverse configuration in which disinflation coincides with an increasing real cost of capital. This raises the risk of weaker consumption, declining investment and equity valuation compression, while reducing the opportunity-cost appeal of gold. The key risk is that financial conditions tighten faster than inflation moderates, turning disinflation from a supportive macro development into a source of economic weakness.**",
+    "chartPath": "/charts/Story Line/rising-real-yields-disinflation-meets-financial-tightening_2026-12-05.svg",
+    "chartHeight": "350",
+    "publishedAt": "2026-12-05T15:18-05:00",
+    "storyType": "Financial Conditions"
   }
 ]
