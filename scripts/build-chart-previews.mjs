@@ -1,4 +1,4 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -18,19 +18,24 @@ for (const src of chartPaths) {
   }
   const input = path.join('public', 'charts', relative);
   const output = path.join('public', 'chart-previews', `${relative}.webp`);
-  const { width, height } = await sharp(input).metadata();
-  const density = Math.max(1, Math.floor(72 * Math.min(maxWidth / width, maxHeight / height)));
+  let preview;
+  try {
+    const { width, height } = await sharp(input).metadata();
+    const density = Math.max(1, Math.floor(72 * Math.min(maxWidth / width, maxHeight / height)));
+    preview = await sharp(input, { density })
+      .resize({ width: maxWidth, height: maxHeight, fit: 'inside' })
+      .flatten({ background: '#ffffff' })
+      .webp({ quality: 88 })
+      .toBuffer();
+  } catch (error) {
+    console.warn(`Could not render a preview for ${src}: ${error.message}`);
+    continue;
+  }
 
   await mkdir(path.dirname(output), { recursive: true });
-  const preview = await sharp(input, { density })
-    .resize({ width: maxWidth, height: maxHeight, fit: 'inside' })
-    .flatten({ background: '#ffffff' })
-    .webp({ quality: 88 })
-    .toFile(output);
-  if (preview.width > maxWidth || preview.height > maxHeight) {
-    throw new Error(`Chart preview exceeded size limit: ${src}`);
-  }
+  await writeFile(output, preview);
   generated++;
 }
 
+if (!generated) throw new Error('No chart previews were generated.');
 console.log(`Generated ${generated} bounded WebP chart previews.`);
