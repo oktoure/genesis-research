@@ -148,33 +148,29 @@ function ClientHome() {
       ? sortedInsights
       : sortedInsights.filter(i => i.category === activeCatParam);
 
-  const researchFrame = React.useMemo(() => {
-    const lanes = [
-      {
-        category: 'Story Line',
-        eyebrow: 'Macro Regime',
-        description: 'What changed in growth, inflation, and policy.',
-        accent: 'border-emerald-500',
-      },
-      {
-        category: 'Trading Ideas',
-        eyebrow: 'Portfolio Expression',
-        description: 'How the macro view transmits into an asset.',
-        accent: 'border-blue-500',
-      },
-      {
-        category: 'Trading Execution',
-        eyebrow: 'Execution & Risk',
-        description: 'Entry, target, invalidation, and position updates.',
-        accent: 'border-cyan-500',
-      },
-    ];
-
-    return lanes.map(lane => ({
-      ...lane,
-      insight: sortedInsights.find(insight => insight.category === lane.category),
-    }));
-  }, [sortedInsights]);
+  const researchFrame = [
+    {
+      id: 135,
+      eyebrow: 'Macro Regime',
+      description: 'Weak tech leadership and softer hiring raise the risk of a growth scare.',
+      accent: 'border-emerald-500',
+    },
+    {
+      id: 134,
+      eyebrow: 'Portfolio Expression',
+      description: 'Keep equity exposure light. Consider gold as a hedge if real yields and the dollar ease.',
+      accent: 'border-blue-500',
+    },
+    {
+      id: 131,
+      eyebrow: 'Execution & Risk',
+      description: 'Favor a 2s10s bull steepener if the 2-year yield falls faster than the 10-year. Reassess if firm core inflation pushes the 2-year higher.',
+      accent: 'border-cyan-500',
+    },
+  ].map(lane => ({
+    ...lane,
+    insight: sortedInsights.find(insight => insight.id === lane.id),
+  }));
 
   // Expand toggle
   const [expandedId, setExpandedId] = React.useState<number | null>(null);
@@ -292,8 +288,8 @@ function ClientHome() {
             </div>
 
             <div className="mt-5 grid gap-4 lg:grid-cols-3">
-              {researchFrame.map(({ category, eyebrow, description, accent, insight }) => (
-                <article key={category} className={`rounded-xl border border-slate-200 border-t-4 ${accent} bg-white p-4 shadow-sm`}>
+              {researchFrame.map(({ id, eyebrow, description, accent, insight }) => (
+                <article key={id} className={`rounded-xl border border-slate-200 border-t-4 ${accent} bg-white p-4 shadow-sm`}>
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">{eyebrow}</p>
                     {insight?.storyType && (
@@ -310,7 +306,7 @@ function ClientHome() {
                         </a>
                       </h4>
                       <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600">
-                        {plainText(insight.summary || insight.fullContent)}
+                        {description}
                       </p>
                       <div className="mt-4 flex items-center justify-between gap-3">
                         <time className="text-[10px] font-semibold text-slate-400">{formatInsightTime(insight)}</time>
