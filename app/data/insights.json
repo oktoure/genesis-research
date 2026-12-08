@@ -2111,15 +2111,15 @@
   {
     "id": 136,
     "date": "07-12-2026",
-    "category": "Story Line",
-    "categoryColor": "bg-slate-800",
+    "category": "Equities",
+    "categoryColor": "bg-purple-600",
     "title": "The Rebound Broadens as Nvidia’s Slide Deepens",
     "summary": "**Equal weight is carrying more of the tactical rebound as Nvidia’s lag deepens, leaving equities more exposed to the growth risk signaled by Friday’s selloff.**",
     "fullContent": "**Equal weight is carrying more of the tactical rebound as Nvidia’s lag deepens, leaving equities more exposed to the growth risk signaled by Friday’s selloff.**\n\nThe [AI selloff](/i/133) left equities oversold enough to bounce. The equal-weight S&P 500 shows stronger momentum relative to its 50-day average than the cap-weighted index and Nasdaq. Nvidia has generally lagged semiconductors since early 2025. Its delayed filing and disclosed control weaknesses added pressure even as data-center revenue more than doubled year over year.\n\nFriday’s [payroll miss](/i/131) pulled [stocks and Treasury yields lower together](/i/134). If yields keep falling because investors expect weaker demand, earnings pressure could spread to the stocks carrying the rebound. [Elevated real yields](/i/132) still constrain valuations heading into the Fed and CPI.\n\nKeep tactical Nasdaq exposure light. Rebuild if the Nasdaq holds above its 50-day average and Nvidia stabilizes relative to semiconductors.",
     "chartPath": "/charts/Story Line/the-rebound-broadens-as-nvidia-s-slide-deepens_2026-12-07.svg",
     "chartHeight": "700",
     "publishedAt": "2026-12-07T21:57-05:00",
-    "storyType": "Financial Conditions",
+    "storyType": "Positioning",
     "relatedIds": [
       133,
       134,
