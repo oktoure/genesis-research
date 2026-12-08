@@ -2083,5 +2083,23 @@
         "url": "https://d2233.cms.socastsrm.com/2026/12/04/fed-seen-sticking-to-rate-hike-next-week/"
       }
     ]
+  },
+  {
+    "id": 135,
+    "date": "07-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "Uncertainty Defines the Regime — Growth Risks Take Center Stage",
+    "summary": "**Rising economic and equity market uncertainty, alongside an uneven tactical rebound and deteriorating growth fundamentals, points to a regime increasingly driven by downside growth risks rather than inflation concerns.**",
+    "fullContent": "**Rising economic and equity market uncertainty, alongside an uneven tactical rebound and deteriorating growth fundamentals, points to a regime increasingly driven by downside growth risks rather than inflation concerns.**\n\nTechnology previously insulated equities from an adverse macroeconomic backdrop, allowing markets to reach record highs despite restrictive monetary conditions. That source of resilience is now weakening, with Microsoft still experiencing a washout and Nvidia revisiting its lows, while the tactical rebound remains concentrated outside technology.\n\nDownward GDP revisions and labor market deterioration reinforce this uncertainty, increasing equity market sensitivity to adverse economic developments. Further deterioration could strengthen the positive correlation between equity prices and bond yields as growth concerns increasingly dominate market pricing.\n\nA return to a “bad news is bad news” regime would create further headwinds for equities while potentially supporting gold through lower yields, a weaker dollar and elevated economic uncertainty.",
+    "chartPath": "/charts/Story Line/uncertainty-defines-the-regime-growth-risks-take-center-stage_2026-12-07.svg",
+    "chartHeight": "350",
+    "publishedAt": "2026-12-07T17:43-05:00",
+    "storyType": "Financial Conditions",
+    "relatedIds": [
+      134,
+      131,
+      132
+    ]
   }
 ]
