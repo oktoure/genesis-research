@@ -2107,5 +2107,22 @@
       "catalyst": "A fresh growth miss that sends stocks and Treasury yields lower together.",
       "invalidation": "Tech leadership and breadth improve, and equities hold their gains through softer growth data."
     }
+  },
+  {
+    "id": 136,
+    "date": "07-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "The Rebound Broadens as Nvidia’s Slide Deepens",
+    "summary": "**Nvidia’s filing delay has widened its longstanding lag behind semiconductors, while stronger momentum in equal-weight equities leaves the rebound increasingly exposed to a slowdown in growth.**",
+    "fullContent": "**Nvidia’s filing delay has widened its longstanding lag behind semiconductors, while stronger momentum in equal-weight equities leaves the rebound increasingly exposed to a slowdown in growth.**\n\nNvidia’s data-center revenue more than doubled year over year, but weaknesses in financial controls delayed its quarterly filing. The delay adds a company-specific risk to a stock that has generally trailed chipmakers since early 2025. For the wider AI trade, the question is whether customers can generate enough revenue to sustain their infrastructure spending. www.sec.gov\n\nThe equal-weight S&P 500 has held up better relative to its 50-day average than the cap-weighted index and the Nasdaq. Friday’s payroll miss puts that rotation to the test. If weaker hiring feeds into softer demand, earnings pressure could spread to the companies now supporting the rebound.\n\nWe favor lighter tactical Nasdaq exposure into the Fed and CPI. We would rebuild it if the Nasdaq holds above its 50-day average and Nvidia’s performance relative to semiconductors stabilizes.",
+    "chartPath": "/charts/Story Line/the-rebound-broadens-as-nvidia-s-slide-deepens_2026-12-07.svg",
+    "chartHeight": "700",
+    "publishedAt": "2026-12-07T21:57-05:00",
+    "storyType": "Financial Conditions",
+    "relatedIds": [
+      134,
+      131
+    ]
   }
 ]
