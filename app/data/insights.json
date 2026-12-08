@@ -2089,9 +2089,9 @@
     "date": "07-12-2026",
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
-    "title": "Uncertainty Defines the Regime — Growth Risks Take Center Stage",
-    "summary": "**Rising economic and equity market uncertainty, alongside an uneven tactical rebound and deteriorating growth fundamentals, points to a regime increasingly driven by downside growth risks rather than inflation concerns.**",
-    "fullContent": "**Rising economic and equity market uncertainty, alongside an uneven tactical rebound and deteriorating growth fundamentals, points to a regime increasingly driven by downside growth risks rather than inflation concerns.**\n\nTechnology previously insulated equities from an adverse macroeconomic backdrop, allowing markets to reach record highs despite restrictive monetary conditions. That source of resilience is now weakening, with Microsoft still experiencing a washout and Nvidia revisiting its lows, while the tactical rebound remains concentrated outside technology.\n\nDownward GDP revisions and labor market deterioration reinforce this uncertainty, increasing equity market sensitivity to adverse economic developments. Further deterioration could strengthen the positive correlation between equity prices and bond yields as growth concerns increasingly dominate market pricing.\n\nA return to a “bad news is bad news” regime would create further headwinds for equities while potentially supporting gold through lower yields, a weaker dollar and elevated economic uncertainty.",
+    "title": "Rising Uncertainty Exposes a Fragile Rebound",
+    "summary": "**Weak tech leadership and softer hiring leave the equity rebound vulnerable to a growth scare, even as cheaper oil eases inflation pressure.**",
+    "fullContent": "**Weak tech leadership and softer hiring leave the equity rebound vulnerable to a growth scare, even as cheaper oil eases inflation pressure.**\n\nThe [tactical rebound](/i/134) has yet to restore tech leadership. Microsoft remains under pressure and Nvidia is retesting its lows, leaving the broader market with less support if earnings expectations weaken.\n\nThe [payroll miss](/i/131) showed how that can play out. Stocks and Treasury yields fell together as investors marked down growth. With [real yields still elevated](/i/132), cheaper oil offers limited relief. Another growth disappointment could weigh on stocks even as nominal yields fall.\n\nKeep equity exposure light until tech leadership and breadth improve. Gold can help hedge a growth scare if real yields and the dollar ease.",
     "chartPath": "/charts/Story Line/uncertainty-defines-the-regime-growth-risks-take-center-stage_2026-12-07.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-07T17:43-05:00",
@@ -2100,6 +2100,12 @@
       134,
       131,
       132
-    ]
+    ],
+    "actionView": {
+      "horizon": "1–3 weeks",
+      "stance": "Keep equity exposure light. Consider gold as a hedge if real yields and the dollar fall.",
+      "catalyst": "A fresh growth miss that sends stocks and Treasury yields lower together.",
+      "invalidation": "Tech leadership and breadth improve, and equities hold their gains through softer growth data."
+    }
   }
 ]
