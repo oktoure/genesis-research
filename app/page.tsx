@@ -7,6 +7,7 @@ import rawInsights from './data/insights.json';
 import ChartZoom from './components/ChartZoom';
 
 export const dynamic = 'force-static';
+const postsPerPage = 12;
 
 interface Insight {
   id: number;
@@ -139,6 +140,12 @@ function ClientHome() {
     activeCatParam === 'Insights'
       ? sortedInsights
       : sortedInsights.filter(i => i.category === activeCatParam);
+  const pageCount = Math.max(1, Math.ceil(shownInsights.length / postsPerPage));
+  const requestedPage = Number(searchParams.get('page'));
+  const page = Number.isSafeInteger(requestedPage)
+    ? Math.min(pageCount, Math.max(1, requestedPage))
+    : 1;
+  const pageInsights = shownInsights.slice((page - 1) * postsPerPage, page * postsPerPage);
 
   const researchFrame = [
     {
@@ -175,10 +182,12 @@ function ClientHome() {
     else router.push(`/?cat=${encodeURIComponent(cat)}`, { scroll: false });
   };
 
-  const currentFilterPath =
-    activeCatParam === 'Insights'
-      ? '/'
-      : `/?cat=${encodeURIComponent(activeCatParam)}`;
+  function feedPath(pageNumber: number) {
+    const params = new URLSearchParams();
+    if (activeCatParam !== 'Insights') params.set('cat', activeCatParam);
+    if (pageNumber > 1) params.set('page', String(pageNumber));
+    return params.size ? `/?${params}` : '/';
+  }
 
   return (
     <div className="min-h-screen bg-white">
@@ -317,17 +326,17 @@ function ClientHome() {
         )}
 
         {/* ------------------------------------------- */}
-        {/* INSIGHTS FEED (unchanged) */}
+        {/* INSIGHTS FEED */}
         {/* ------------------------------------------- */}
-        <div className="space-y-6">
-          {shownInsights.map(insight => {
+        <div id="insight-feed" className="space-y-6">
+          {pageInsights.map(insight => {
             const isExpanded = expandedId === insight.id;
             const textToShow = isExpanded
               ? insight.fullContent ?? insight.summary
               : insight.summary ?? insight.fullContent;
 
             const detailHref = `/i/${insight.id}?from=${encodeURIComponent(
-              currentFilterPath
+              feedPath(page)
             )}`;
 
             return (
@@ -434,6 +443,21 @@ function ClientHome() {
             </div>
           )}
         </div>
+        {pageCount > 1 && (
+          <nav aria-label="Insight pages" className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">
+            {page > 1 && (
+              <a href={`${feedPath(page - 1)}#insight-feed`} className="font-semibold text-blue-600 hover:underline">
+                Newer posts
+              </a>
+            )}
+            <span className="text-slate-600">Page {page} of {pageCount}</span>
+            {page < pageCount && (
+              <a href={`${feedPath(page + 1)}#insight-feed`} className="font-semibold text-blue-600 hover:underline">
+                Older posts
+              </a>
+            )}
+          </nav>
+        )}
       </main>
 
       {/* ------------------------------------------- */}
