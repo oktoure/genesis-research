@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/build-chart-previews.mjs",
     "dev": "next dev --turbopack",
     "validate:insights": "node scripts/validate-insight-links.mjs",
     "validate:charts": "node scripts/validate-chart-callouts.mjs",
     "normalize:charts": "node scripts/normalize-chart-callouts.mjs",
-    "prebuild": "npm run validate:insights",
+    "prebuild": "npm run validate:insights && node scripts/build-chart-previews.mjs",
     "build": "next build --turbopack",
     "start": "next start"
   },
@@ -16,7 +17,8 @@
     "lucide-react": "^0.546.0",
     "next": "^16.0.7",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "sharp": "0.34.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

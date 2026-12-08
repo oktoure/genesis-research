@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/chart-previews/
 
 # misc
 .DS_Store
