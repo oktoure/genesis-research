@@ -82,14 +82,6 @@ function renderInline(text?: string): React.ReactNode {
   return <>{out}</>;
 }
 
-function plainText(text?: string): string {
-  return (text || '')
-    .replace(/\*\*/g, '')
-    .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function insightTimeValue(insight: Insight): number {
   if (insight.publishedAt) {
     const exact = Date.parse(insight.publishedAt);
