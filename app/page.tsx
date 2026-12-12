@@ -363,7 +363,7 @@ function ClientHome() {
                       Investment conclusion
                     </p>
                     <div className="text-slate-700 leading-relaxed text-[15px] mb-4">
-                      {renderInline(textToShow?.trim())}
+                      {renderInline(textToShow?.trim() ?? '')}
                     </div>
 
                     {insight.actionView && (
