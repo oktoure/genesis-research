@@ -2132,5 +2132,22 @@
       "catalyst": "The Fed’s 2027 rate guidance, the CPI release, and whether equities hold up if Treasury yields fall again.",
       "invalidation": "Rebuild exposure if the Nasdaq holds above its 50-day average and Nvidia stabilizes relative to semiconductors."
     }
+  },
+  {
+    "id": 137,
+    "date": "12-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "FOMC",
+    "summary": "**Fed Hike 25 bps as expected.**",
+    "fullContent": "**Fed Hike 25 bps as expected.**\n\nThe fed has shared that the baseline expectations would be 2 second additional rate hike in 2027. Market reaction was quite interesting. We have Higher dollar, lower gold, and lower equities. However, we also got lower bond yield overall, with the long end falling faster than the short end of the curve.",
+    "chartPath": "/charts/Story Line/fomc_2026-12-12.svg",
+    "chartHeight": "350",
+    "publishedAt": "2026-12-12T13:10-05:00",
+    "storyType": "FOMC",
+    "relatedIds": [
+      132,
+      131
+    ]
   }
 ]
