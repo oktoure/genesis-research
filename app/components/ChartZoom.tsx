@@ -44,7 +44,9 @@ export default function ChartZoom({ src, alt, height }: ChartZoomProps) {
   // Preserve the SVG's intrinsic aspect ratio and center it in its slot.
   void height;
 
-  if (failedPreview === previewSrc) {
+  const chartSrc = failedPreview === previewSrc ? originalSrc : previewSrc;
+
+  if (failedPreview === originalSrc) {
     return (
       <a href={originalSrc} target="_blank" rel="noopener" className="text-sm font-semibold text-blue-600 underline">
         Open original chart: {alt}
@@ -61,11 +63,11 @@ export default function ChartZoom({ src, alt, height }: ChartZoomProps) {
         aria-label={`Open larger chart: ${alt}`}
       >
         <img
-          src={previewSrc}
+          src={chartSrc}
           alt={alt}
           loading="lazy"
           decoding="async"
-          onError={() => setFailedPreview(previewSrc)}
+          onError={() => setFailedPreview(chartSrc)}
           className="block h-auto w-full mx-auto rounded-lg"
         />
 
@@ -131,21 +133,16 @@ export default function ChartZoom({ src, alt, height }: ChartZoomProps) {
               onClick={(event) => event.stopPropagation()}
             >
               <div
-                className={`flex h-full items-center justify-center ${
-                  mobileFill ? 'min-w-[155vw] p-3' : 'w-full p-2'
-                } sm:min-w-0 sm:p-0`}
+                className={mobileFill ? 'min-w-[155vw] p-3' : 'h-full w-full p-2 sm:p-0'}
               >
                 <img
-                  src={previewSrc}
+                  src={chartSrc}
                   alt={alt}
                   decoding="async"
-                  className="rounded-xl object-contain"
-                  style={{
-                    width: mobileFill ? '155vw' : '100%',
-                    maxWidth: mobileFill ? 'none' : '100%',
-                    height: 'auto',
-                    maxHeight: 'calc(100dvh - 64px)',
-                  }}
+                  onError={() => setFailedPreview(chartSrc)}
+                  className={mobileFill
+                    ? 'block h-auto w-[155vw] max-w-none rounded-xl'
+                    : 'block h-full w-full rounded-xl object-contain'}
                 />
               </div>
             </div>
