@@ -2138,16 +2138,27 @@
     "date": "12-12-2026",
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
-    "title": "FOMC",
-    "summary": "**Fed Hike 25 bps as expected.**",
-    "fullContent": "**Fed Hike 25 bps as expected.**\n\nThe fed has shared that the baseline expectations would be 2 second additional rate hike in 2027. Market reaction was quite interesting. We have Higher dollar, lower gold, and lower equities. However, we also got lower bond yield overall, with the long end falling faster than the short end of the curve.",
-    "chartPath": "/charts/Story Line/fomc_2026-12-12.svg",
-    "chartHeight": "350",
+    "title": "The Fed Hikes and Moves the 2027 Path Higher",
+    "summary": "**The Fed raised rates 25 bp to 4.00–4.25% as expected and lifted its median end-2027 rate projection to 4.6% from 4.1% in September.**",
+    "fullContent": "**The Fed raised rates 25 bp to 4.00–4.25% as expected and lifted its median end-2027 rate projection to 4.6% from 4.1% in September.**\n\nThe new median is consistent with two more quarter-point hikes in 2027. Officials raised their 2027 core PCE forecast to 2.7% from 2.5%. The Taylor-rule chart shows how the rate implied by a policy rule varies with the choice of inflation and slack measures. The Fed’s projections reflect the committee’s own assessment.\n\n[Softer hiring](/i/131) makes tightening more costly for growth. [November CPI](/i/138) offered some relief through gasoline, while core inflation remained elevated. For markets, the next test is whether core inflation cools enough for the Fed to pause before slower hiring feeds into weaker demand.",
+    "chartPath": "/charts/Story Line/fed-hike-and-2027-path_2026-12-12.svg",
+    "chartHeight": "389",
     "publishedAt": "2026-12-12T13:10-05:00",
     "storyType": "FOMC",
     "relatedIds": [
-      132,
-      131
+      138,
+      131,
+      132
+    ],
+    "sources": [
+      {
+        "label": "Federal Reserve, December FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+      },
+      {
+        "label": "Federal Reserve, December and September projections",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+      }
     ]
   },
   {
@@ -2155,17 +2166,131 @@
     "date": "12-12-2026",
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
-    "title": "Inflation remain elevated",
-    "summary": "**Headline came as expected while Core CPI rose.**",
-    "fullContent": "**Headline came as expected while Core CPI rose.**\n\nRising Core CPI is a concern in particular when we had falling energy prices that pushed head-line inflation down. As if, the propagation has already made damaged corning the fed in the sense that a pulls back in inflation is not only function of energy prices anymore.",
-    "chartPath": "/charts/Story Line/inflation-remain-elevated_2026-12-12.svg",
-    "chartHeight": "700",
+    "title": "Cheaper Gasoline, Sticky Core Inflation",
+    "summary": "**November headline CPI fell 0.1% as expected, while annual core CPI reached 2.9% and October core PCE remained elevated at 3.3%.**",
+    "fullContent": "**November headline CPI fell 0.1% as expected, while annual core CPI reached 2.9% and October core PCE remained elevated at 3.3%.**\n\nGasoline fell 8.6%, pulling headline CPI down from October’s 0.4% monthly increase. Core CPI rose 0.2%, matching consensus and slowing from 0.3%. Shelter accelerated to 0.4%. On the annual measure shown in the upper panel, core reached 2.9% from 2.6% in September, the previous available reading.\n\nThe lower panel gives the Fed’s perspective. Core PCE rose 0.3% for a second month in October. The December 23 release will show whether softer CPI momentum carried through to the Fed’s preferred gauge. Until it does, the energy-driven relief leaves the [December policy outlook](/i/137) largely intact.",
+    "chartPath": "/charts/Story Line/cheaper-gasoline-sticky-core_2026-12-12.svg",
+    "chartHeight": "484",
     "publishedAt": "2026-12-12T13:10-05:00",
-    "storyType": "FOMC",
+    "storyType": "Inflation",
     "relatedIds": [
+      137,
       132,
-      131,
-      133
+      131
+    ],
+    "sources": [
+      {
+        "label": "BLS, November CPI",
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+      },
+      {
+        "label": "Reuters, CPI consensus",
+        "url": "https://www.reuters.com/markets/us/view-soft-inflation-report-does-little-reduce-inflation-concerns-2026-12-10/"
+      },
+      {
+        "label": "BEA, October personal income and outlays",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "title": "The Dollar Firms as the Long End Leads the Rally",
+    "category": "Currencies",
+    "categoryColor": "bg-sky-600",
+    "storyType": "Financial Conditions",
+    "chartHeight": "484",
+    "relatedIds": [
+      137,
+      138,
+      132
+    ],
+    "chartNote": "Chart panels show historical relationships. The header reports the December 4–11 close-to-close changes.",
+    "date": "12-12-2026",
+    "publishedAt": "2026-12-12T13:11-05:00",
+    "summary": "**The dollar rose 0.5% in the week to December 11 as the 10-year Treasury yield fell 13 bp, the 2-year fell 5 bp and the curve narrowed to 14 bp.**",
+    "fullContent": "**The dollar rose 0.5% in the week to December 11 as the 10-year Treasury yield fell 13 bp, the 2-year fell 5 bp and the curve narrowed to 14 bp.**\n\nThe 10-year led the weekly rally as the [Fed’s higher projected path](/i/137) kept the front end comparatively firm. On CPI day itself, the 2-year was flat at the Treasury close and the 10-year rose 1 bp. DXY gained 1.1% that day as stocks sold off.\n\nThe charts put the week in context. The upper panel compares DXY with the shape of the U.S. curve. The lower panel shows the relative-yield channel through U.S. yields versus other developed markets. This week, risk aversion and a resilient U.S. front end are consistent with a firmer dollar. A sustained break below 105 alongside lower 2-year yields would signal that support is fading.",
+    "chartPath": "/charts/Currencies/dollar-firms-long-end-leads_2026-12-12.svg",
+    "sources": [
+      {
+        "label": "U.S. Treasury, daily par yields",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026"
+      },
+      {
+        "label": "Close Print, DXY daily closes",
+        "url": "https://www.closeprint.com/markets/currency-futures/dxy"
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "title": "The Equity Rebound Still Needs Breadth",
+    "category": "Equities",
+    "categoryColor": "bg-purple-600",
+    "storyType": "Positioning",
+    "chartHeight": "499",
+    "relatedIds": [
+      136,
+      134,
+      139
+    ],
+    "chartNote": "The chart shows the weekly trend and drawdown from prior peaks. Breadth refers to Friday’s share of S&P 500 members above their 20-day moving average.",
+    "date": "12-12-2026",
+    "publishedAt": "2026-12-12T13:12-05:00",
+    "summary": "**The S&P 500 bounced 0.28% on Friday after Thursday’s 2.91% drop and finished the week down 3.2%, with only a quarter of members above their 20-day averages.**",
+    "fullContent": "**The S&P 500 bounced 0.28% on Friday after Thursday’s 2.91% drop and finished the week down 3.2%, with only a quarter of members above their 20-day averages.**\n\nThe weekly candles and drawdowns put Friday’s bounce in perspective. The recovery from November’s lows has already narrowed both index drawdowns. A durable extension now needs more stocks to participate. The [earlier equal-weight resilience](/i/136) gave the rebound a broader base, and Friday’s 1.09% Nasdaq rise bought tech some breathing room.\n\nThe S&P 500 closed Friday at 7,066. A sustained reclaim of 7,258, Wednesday’s close, alongside improving breadth would make the rebound more credible. A [firm dollar](/i/139) and wider high-yield spreads leave equities vulnerable to another growth disappointment, especially if earnings expectations deteriorate.",
+    "chartPath": "/charts/Equities/the-equity-rebound-still-needs-breadth_2026-12-12.svg",
+    "sources": [
+      {
+        "label": "S&P Dow Jones Indices, via FRED",
+        "url": "https://fred.stlouisfed.org/series/SP500"
+      },
+      {
+        "label": "Nasdaq Composite, via FRED",
+        "url": "https://fred.stlouisfed.org/series/NASDAQCOM"
+      },
+      {
+        "label": "ICE BofA U.S. high-yield spread, via FRED",
+        "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "title": "Year-End Equities Need More Than Lower Yields",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "storyType": "Financial Conditions",
+    "chartHeight": "484",
+    "relatedIds": [
+      137,
+      138,
+      139,
+      140
+    ],
+    "chartNote": "The panels show historical stock and yield behaviour. The header reports December 11 Treasury closes.",
+    "date": "12-12-2026",
+    "publishedAt": "2026-12-12T13:13-05:00",
+    "summary": "**The 10-year Treasury yield fell to 4.88% as its real yield dropped to 2.79%, leaving year-end equities dependent on whether growth and credit can stabilize.**",
+    "fullContent": "**The 10-year Treasury yield fell to 4.88% as its real yield dropped to 2.79%, leaving year-end equities dependent on whether growth and credit can stabilize.**\n\nAn 11 bp fall in real yields accounted for most of the 13 bp decline in the nominal 10-year. The chart shows why that can coexist with weaker equities. When stock returns and yield changes turn positively correlated, softer growth can pull both down. High-yield spreads widened 21 bp from December 4 through Thursday.\n\nThe year-end base case is a fragile [equity rebound](/i/140). A reclaim of 7,258 with improving breadth and tighter credit would favor a stronger finish. The December 23 [PCE release](/i/138) tests whether the Fed can ease its guidance. For gold, real yields holding below 2.8% and [DXY](/i/139) below 105 would create a better setup for a retest of $3,835.",
+    "chartPath": "/charts/Story Line/year-end-equities-need-more-than-lower-yields_2026-12-12.svg",
+    "sources": [
+      {
+        "label": "U.S. Treasury, daily par yields",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026"
+      },
+      {
+        "label": "FRED, 10-year real yield",
+        "url": "https://fred.stlouisfed.org/series/DFII10"
+      },
+      {
+        "label": "ICE BofA U.S. high-yield spread, via FRED",
+        "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+      },
+      {
+        "label": "BEA, PCE release schedule",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+      }
     ]
   }
 ]
