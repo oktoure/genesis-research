@@ -169,7 +169,7 @@ export default async function InsightPage({
         <article className="prose prose-slate max-w-none">
           <InsightCopy
             text={post.fullContent || post.summary || ''}
-            className="max-w-prose space-y-4 text-[15px] leading-relaxed text-slate-800"
+            className="space-y-4 text-[15px] leading-relaxed text-slate-800"
           />
         </article>
         {secondaryChart && (
