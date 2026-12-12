@@ -2,7 +2,7 @@
 'use client';
 
 import React, { Suspense } from 'react';
-import { renderInline } from './components/RichText';
+import { InsightCopy } from './components/RichText';
 import { useRouter, useSearchParams } from 'next/navigation';
 import rawInsights from './data/insights.json';
 import ChartZoom from './components/ChartZoom';
@@ -362,9 +362,10 @@ function ClientHome() {
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700">
                       Investment conclusion
                     </p>
-                    <div className="text-slate-700 leading-relaxed text-[15px] mb-4">
-                      {renderInline(textToShow?.trim() ?? '')}
-                    </div>
+                    <InsightCopy
+                      text={textToShow ?? ''}
+                      className="mb-4 space-y-3 text-[15px] leading-relaxed text-slate-700"
+                    />
 
                     {insight.actionView && (
                       <div className="mb-4 border-l-2 border-emerald-500 pl-3">
