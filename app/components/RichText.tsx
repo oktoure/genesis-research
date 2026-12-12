@@ -29,7 +29,7 @@ export function renderInline(text: string): React.ReactNode[] {
         href={href}
         className="underline underline-offset-2 hover:opacity-80"
       >
-        {label}
+        {renderBold(label)}
       </a>
     );
     last = m.index + full.length;
