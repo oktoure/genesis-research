@@ -2149,5 +2149,23 @@
       132,
       131
     ]
+  },
+  {
+    "id": 138,
+    "date": "12-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "Inflation remain elevated",
+    "summary": "**Headline came as expected while Core CPI rose.**",
+    "fullContent": "**Headline came as expected while Core CPI rose.**\n\nRising Core CPI is a concern in particular when we had falling energy prices that pushed head-line inflation down. As if, the propagation has already made damaged corning the fed in the sense that a pulls back in inflation is not only function of energy prices anymore.",
+    "chartPath": "/charts/Story Line/inflation-remain-elevated_2026-12-12.svg",
+    "chartHeight": "700",
+    "publishedAt": "2026-12-12T13:10-05:00",
+    "storyType": "FOMC",
+    "relatedIds": [
+      132,
+      131,
+      133
+    ]
   }
 ]
