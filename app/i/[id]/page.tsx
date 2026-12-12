@@ -1,6 +1,6 @@
 // app/i/[id]/page.tsx
 import { notFound } from 'next/navigation';
-import { renderInline } from '../../components/RichText';
+import { InsightCopy } from '../../components/RichText';
 import insights from '../../data/insights.json';
 import type { Metadata, ResolvingMetadata } from 'next';
 import { absoluteUrl } from '../../lib/site';
@@ -167,9 +167,10 @@ export default async function InsightPage({
         {/* Body */}
         {post.chartNote && <p className="mb-6 text-xs leading-relaxed text-slate-500">{post.chartNote}</p>}
         <article className="prose prose-slate max-w-none">
-          <p className="text-[15px] leading-relaxed text-slate-800 text-justify">
-            {renderInline((post.fullContent || post.summary || '').trim())}
-          </p>
+          <InsightCopy
+            text={post.fullContent || post.summary || ''}
+            className="max-w-prose space-y-4 text-[15px] leading-relaxed text-slate-800"
+          />
         </article>
         {secondaryChart && (
           <figure className="mt-6">
