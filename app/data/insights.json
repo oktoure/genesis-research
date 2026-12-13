@@ -1851,8 +1851,8 @@
     "categoryColor": "bg-rose-600",
     "storyType": "Financial Conditions",
     "title": "Good News Turns Bad as Front-End Yields Reprice",
-    "summary": "**The payroll beat lifted the 2-year yield and dollar while gold fell, showing that discount-rate pressure can outweigh the growth signal for rate-sensitive assets.**",
-    "fullContent": "**The payroll beat lifted the 2-year yield and dollar while gold fell, showing that discount-rate pressure can outweigh the growth signal for rate-sensitive assets.** The 2-year yield rose about 5 bp after briefly gaining 8 bp, the 10-year added roughly 1 bp, DXY advanced about 0.2%, and gold fell around 1.2%. The [payroll rebound](/i/128) therefore confirmed the transmission flagged by [services inflation](/i/127) and the earlier [equity rate-sensitivity warning](/i/121). If yields and DXY sustain the move while breadth weakens, the tactical response is less duration and less rate-sensitive equity risk. If rates reverse or earnings absorb the discount-rate shock, that defensive stance loses force.",
+    "summary": "**The payroll beat lifted the 2-year yield and dollar as gold fell, showing how stronger hiring can tighten financial conditions through Fed pricing.**",
+    "fullContent": "**The payroll beat lifted the 2-year yield and dollar as gold fell, showing how stronger hiring can tighten financial conditions through Fed pricing.** The [**payroll rebound**](/i/128) reinforced the signal from [**services prices**](/i/127). The 2-year rose about 5 bp versus 1 bp for the 10-year, a **bear flattening**. DXY gained 0.2% and gold fell 1.2%. Sustained dollar and yield strength would keep pressure on duration and [**rate-sensitive equities**](/i/121), especially if breadth deteriorates.",
     "chartPath": "/charts/Equities/good-news-turns-bad-as-yields-reprice_2026-09-04.svg",
     "chartHeight": "700",
     "relatedIds": [
@@ -1886,8 +1886,8 @@
     "categoryColor": "bg-indigo-600",
     "storyType": "Trade Update",
     "title": "Gold: Oil Risk Extends the Pullback",
-    "summary": "**Oil-led inflation risk and hawkish bond pricing leave gold vulnerable near term, while the medium-term long thesis remains intact.**",
-    "fullContent": "**Oil-led inflation risk and hawkish bond pricing leave gold vulnerable near term, while the medium-term long thesis remains intact.** Gold has pulled back from $4,500 after the labor-market impulse. The current geopolitical premium is an oil-supply shock: higher crude risks lifting inflation expectations and keeping Fed pricing hawkish. If yields and the dollar remain firm, tighter financial conditions could continue to weigh on gold. The H1 retracement around $4,440–$4,450 marks near-term resistance, with the H4 $4,300 area the next downside reference. September 11 CPI and the September 15–16 FOMC are the next tests of that rates channel. Once the oil-driven inflation premium is absorbed and yields ease, the medium-term bullish case can reassert itself.",
+    "summary": "**Oil supply risk leaves gold vulnerable near term as firmer yields and a stronger dollar weigh on the medium-term long.**",
+    "fullContent": "**Oil supply risk leaves gold vulnerable near term as firmer yields and a stronger dollar weigh on the medium-term long.** Gold pulled back from $4,500 after the [**payroll beat**](/i/129), and higher crude could keep inflation expectations and Fed pricing firm. **$4,440–$4,450** is near-term resistance, with **$4,300** the next support area. September CPI and the Fed decision will test whether yields and the dollar ease enough for the [**medium-term gold thesis**](/i/120) to reassert itself.",
     "chartPath": "/charts/Trading Execution/gold-flush-finds-61-8-support_2026-09-04.svg",
     "chartHeight": "760",
     "relatedIds": [
@@ -1917,8 +1917,8 @@
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
     "title": "Labor Market Cracks — Hawkish Fed Pricing at Risk",
-    "summary": "**Nonfarm payrolls turned negative, missing expectations by more than 80,000, while the decline in unemployment was driven by lower labor force participation rather than improving employment conditions.**",
-    "fullContent": "**Nonfarm payrolls turned negative, missing expectations by more than 80,000, while the decline in unemployment was driven by lower labor force participation rather than improving employment conditions.**\n\nSeptember’s [payroll rebound](/i/128) gave the Fed room to lean against inflation. November’s reversal makes further tightening harder to sustain. Markets still price a quarter-point December hike, while softer hiring has already reduced expectations for additional hikes in 2027.\n\nIf labor weakness persists, the 2-year yield should fall faster than the 10-year as markets price out hikes. That favors a tactical 2s10s bull steepener once the front end confirms. If equities fall alongside yields, growth risk is taking over and lower yields offer less support to stocks.",
+    "summary": "**November payrolls turned negative and missed consensus by more than 80,000, while lower participation helped pull the unemployment rate down.**",
+    "fullContent": "**November payrolls turned negative and missed consensus by more than 80,000, while lower participation helped pull the unemployment rate down.** The reversal from the [**earlier hiring rebound**](/i/128) puts further hikes in doubt even with a quarter-point December hike priced. A **bull steepening** requires the 2-year yield to fall faster than the 10-year as markets price out hikes. If the 10-year leads the rally, the curve bull flattens and the case for a wider spread remains unconfirmed.",
     "chartPath": "/charts/Story Line/labor-market-cracks-hawkish-fed-pricing-at-risk_2026-12-06.svg",
     "chartHeight": "700",
     "publishedAt": "2026-12-06T15:01-05:00",
@@ -1930,9 +1930,9 @@
     ],
     "actionView": {
       "horizon": "1–3 weeks",
-      "stance": "Favor a tactical 2s10s bull steepener if the 2-year yield falls faster than the 10-year.",
-      "catalyst": "A softer Fed path or cooler core CPI that pulls the 2-year yield lower.",
-      "invalidation": "Firm core inflation pushes the 2-year yield higher and restores expectations for further hikes."
+      "stance": "Look for a wider 2s10s spread if the 2-year yield falls faster than the 10-year.",
+      "catalyst": "Softer Fed pricing or cooler core CPI drives a 2-year-led Treasury rally.",
+      "invalidation": "The 2-year yield stays firm or the 10-year leads the rally."
     },
     "sources": [
       {
@@ -1955,8 +1955,8 @@
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
     "title": "Cheaper Oil, Tighter Financial Conditions",
-    "summary": "**Cheaper oil is pulling inflation expectations lower, but rising real yields are tightening financial conditions as persistent core inflation keeps the Fed on a hawkish path.**",
-    "fullContent": "**Cheaper oil is pulling inflation expectations lower, but rising real yields are tightening financial conditions as persistent core inflation keeps the Fed on a hawkish path.**\n\nOil’s retreat is unwinding part of the [inflation premium](/i/107) built up during the energy shock. Core inflation has firmed, giving the Fed reason to keep rates restrictive even as [hiring softens](/i/131). With nominal yields rising as breakevens fall, the real cost of borrowing is doing more of the tightening.\n\nThe December Fed projections and the next CPI print will test how much tightening markets still expect. If softer core inflation and weaker hiring pull policy expectations lower, real yields should ease. If the front end rallies while long real yields stay high, a persistent [term premium](/i/119) could keep financial conditions tight even as the outlook for Fed policy softens.",
+    "summary": "**Oil’s retreat is lowering breakevens, but rising real yields are tightening financial conditions as core inflation keeps the Fed cautious.**",
+    "fullContent": "**Oil’s retreat is lowering breakevens, but rising real yields are tightening financial conditions as core inflation keeps the Fed cautious.** Nominal yields rose even as the [**inflation premium**](/i/107) fell, leaving higher real yields to carry the tightening. Softer [**hiring**](/i/131) and core inflation could bring the front end down. A persistent [**term premium**](/i/119) could keep long real yields high and delay relief for duration-sensitive assets.",
     "chartPath": "/charts/Story Line/rising-real-yields-disinflation-meets-financial-tightening_2026-12-05.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-06T16:53-05:00",
@@ -2007,8 +2007,8 @@
     "storyType": "Positioning",
     "chartHeight": "700",
     "title": "AI Selloff Sets Up a Tactical Equity Rebound",
-    "summary": "**The AI selloff has opened room for a tactical equity rebound, while tight financial conditions make a durable return to the highs harder to justify.**",
-    "fullContent": "**The AI selloff has opened room for a tactical equity rebound, while tight financial conditions make a durable return to the highs harder to justify.**\n\nThe S&P 500 and Nasdaq fell roughly 12% and 20% from their peaks at the worst of the selloff. Nvidia’s leadership turmoil was a catalyst in a market already vulnerable to [higher discount rates](/i/121) and rising doubts about the returns on AI investment. The economy had held up, but early signs of slowing made it harder to assume earnings would offset tighter financial conditions.\n\nStay with the bounce while it holds. A move back to the highs needs stronger AI leadership and easier financial conditions. If hiring or earnings deteriorate, scale back the tactical long.",
+    "summary": "**The AI selloff opened room for a tactical rebound after the S&P 500 and Nasdaq fell roughly 12% and 20% from their peaks.**",
+    "fullContent": "**The AI selloff opened room for a tactical rebound after the S&P 500 and Nasdaq fell roughly 12% and 20% from their peaks.** Nvidia’s leadership turmoil hit a market already vulnerable to [**higher discount rates**](/i/121) and doubts about returns on AI spending. A durable recovery requires stronger AI leadership and easier financial conditions. Scale back the tactical long if hiring or earnings deteriorate.",
     "chartPath": "/charts/Equities/ai-selloff-tactical-rebound_2026-11-27.svg",
     "chartNote": "Archived view as of Nov. 27, 2026, before the December payroll release.",
     "relatedIds": [
@@ -2046,8 +2046,8 @@
     "storyType": "Positioning",
     "chartHeight": "700",
     "title": "The Equity Rebound Faces a Growth Test",
-    "summary": "**The equity rebound is losing momentum as softer payrolls pull stocks and Treasury yields lower together, leaving growth risk as the next test for equities.**",
-    "fullContent": "**The equity rebound is losing momentum as softer payrolls pull stocks and Treasury yields lower together, leaving growth risk as the next test for equities.**\n\nThe [tactical rebound](/i/133) narrowed the S&P 500 and Nasdaq drawdowns to roughly 5% and 12% before Friday. Nvidia lagged, and renewed AI weakness compounded the [payroll miss](/i/131). The S&P 500 and 10-year yield fell together, consistent with the chart’s positive equity–yield correlation. If growth weakens further, yields can fall as earnings expectations deteriorate, leaving equities under pressure.\n\nDecember seasonality can help. With a quarter-point Fed hike largely priced, the bigger test is whether 2027 guidance eases the pressure from [high real yields](/i/132). Trim tactical equity longs while AI leadership remains weak. Gold is a potential hedge if real yields and the dollar ease.",
+    "summary": "**Softer payrolls pulled equities and Treasury yields lower together, putting the rebound’s earnings assumptions to the test.**",
+    "fullContent": "**Softer payrolls pulled equities and Treasury yields lower together, putting the rebound’s earnings assumptions to the test.** The [**tactical bounce**](/i/133) had narrowed the S&P 500 and Nasdaq drawdowns to roughly 5% and 12% before the [**payroll miss**](/i/131). With AI leadership weak and [**real yields**](/i/132) elevated, stay light on equities. Gold can hedge further growth weakness if real yields and the dollar ease.",
     "chartPath": "/charts/Equities/stocks-yields-growth-risk_2026-12-04.svg",
     "secondaryChart": {
       "path": "/charts/Equities/equity-rebound-drawdown-update_2026-12-04.svg",
@@ -2090,8 +2090,8 @@
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
     "title": "Rising Uncertainty Exposes a Fragile Rebound",
-    "summary": "**Weak tech leadership and softer hiring leave the equity rebound vulnerable to a growth scare, even as cheaper oil eases inflation pressure.**",
-    "fullContent": "**Weak tech leadership and softer hiring leave the equity rebound vulnerable to a growth scare, even as cheaper oil eases inflation pressure.**\n\nThe [tactical rebound](/i/134) has yet to restore tech leadership. Microsoft remains under pressure and Nvidia is retesting its lows, leaving the broader market with less support if earnings expectations weaken.\n\nThe [payroll miss](/i/131) showed how that can play out. Stocks and Treasury yields fell together as investors marked down growth. With [real yields still elevated](/i/132), cheaper oil offers limited relief. Another growth disappointment could weigh on stocks even as nominal yields fall.\n\nKeep equity exposure light until tech leadership and breadth improve. Gold can help hedge a growth scare if real yields and the dollar ease.",
+    "summary": "**Weak tech leadership and softer hiring leave the equity rebound vulnerable to another growth miss.**",
+    "fullContent": "**Weak tech leadership and softer hiring leave the equity rebound vulnerable to another growth miss.** Microsoft remains under pressure and Nvidia is retesting its lows, while the [**payroll miss**](/i/131) already sent [**stocks and yields lower together**](/i/134). Cheaper oil helps inflation, but [**elevated real yields**](/i/132) limit the relief. Keep equity exposure light until breadth and tech leadership improve. Gold can hedge weaker growth if real yields and the dollar ease.",
     "chartPath": "/charts/Story Line/uncertainty-defines-the-regime-growth-risks-take-center-stage_2026-12-07.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-07T17:43-05:00",
@@ -2114,8 +2114,8 @@
     "category": "Equities",
     "categoryColor": "bg-purple-600",
     "title": "The Rebound Broadens as Nvidia’s Slide Deepens",
-    "summary": "**Equal weight is carrying more of the tactical rebound as Nvidia’s lag deepens, leaving equities more exposed to the growth risk signaled by Friday’s selloff.**",
-    "fullContent": "**Equal weight is carrying more of the tactical rebound as Nvidia’s lag deepens, leaving equities more exposed to the growth risk signaled by Friday’s selloff.**\n\nThe [AI selloff](/i/133) left equities oversold enough to bounce. The equal-weight S&P 500 shows stronger momentum relative to its 50-day average than the cap-weighted index and Nasdaq. Nvidia has generally lagged semiconductors since early 2025. Its delayed filing and disclosed control weaknesses added pressure even as data-center revenue more than doubled year over year.\n\nFriday’s [payroll miss](/i/131) pulled [stocks and Treasury yields lower together](/i/134). If yields keep falling because investors expect weaker demand, earnings pressure could spread to the stocks carrying the rebound. [Elevated real yields](/i/132) still constrain valuations heading into the Fed and CPI.\n\nKeep tactical Nasdaq exposure light. Rebuild if the Nasdaq holds above its 50-day average and Nvidia stabilizes relative to semiconductors.",
+    "summary": "**Equal-weight equities have rebounded more strongly than the cap-weighted S&P 500 and Nasdaq, while Nvidia continues to lag semiconductors.**",
+    "fullContent": "**Equal-weight equities have rebounded more strongly than the cap-weighted S&P 500 and Nasdaq, while Nvidia continues to lag semiconductors.** Nvidia’s delayed filing and disclosed control weaknesses added pressure despite strong data-center revenue growth. With the [**payroll miss**](/i/131) already driving [**stocks and yields lower together**](/i/134), keep Nasdaq exposure light until it holds above its **50-day average** and Nvidia stabilizes relative to semiconductors.",
     "chartPath": "/charts/Story Line/the-rebound-broadens-as-nvidia-s-slide-deepens_2026-12-07.svg",
     "chartHeight": "700",
     "publishedAt": "2026-12-07T21:57-05:00",
@@ -2139,8 +2139,8 @@
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
     "title": "The Fed Raises the Bar for a Pause",
-    "summary": "**The Fed’s expected 25 bp hike took the target to 4.00–4.25%, and a higher 2027 rate path leaves the front end less room to rally on weak growth alone.**",
-    "fullContent": "**The Fed’s expected 25 bp hike took the target to 4.00–4.25%, and a higher 2027 rate path leaves the front end less room to rally on weak growth alone.**\n\nThe **2027 median rose to 4.6% from 4.1%**, consistent with two more hikes. [**Weaker hiring**](/i/131) weighs on the long end, while [**persistent core PCE**](/i/125) keeps the front end firm even as [**cheaper oil**](/i/132) eases inflation expectations.\n\n**Wait for softer core PCE and a 2-year-led rally** before adding a 2s10s steepener.",
+    "summary": "**The Fed’s expected 25 bp hike took the target to 4.00–4.25%, while the 2027 median rose from 4.1% to 4.6%.**",
+    "fullContent": "**The Fed’s expected 25 bp hike took the target to 4.00–4.25%, while the 2027 median rose from 4.1% to 4.6%.** [**Weaker hiring**](/i/131) supports long Treasuries, while [**sticky core PCE**](/i/125) keeps the front end tied to a higher policy path. A wider 2s10s spread would become a credible trade if softer core PCE pulls the **2-year yield down faster than the 10-year**.",
     "chartPath": "/charts/Story Line/fed-hike-and-2027-path_2026-12-12.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-12T13:10-05:00",
@@ -2162,7 +2162,7 @@
     ],
     "actionView": {
       "horizon": "1–3 weeks",
-      "stance": "Wait for front-end confirmation before adding a 2s10s steepener.",
+      "stance": "Wait for the 2-year yield to fall faster than the 10-year before positioning for a wider 2s10s spread.",
       "catalyst": "Softer core PCE pulls the 2-year yield down faster than the 10-year.",
       "invalidation": "The 2-year stays firm through another weak labor print."
     }
@@ -2173,8 +2173,8 @@
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
     "title": "Cheaper Gasoline Buys the Fed Little Room",
-    "summary": "**November CPI fell 0.1% as expected, while 2.9% annual core CPI and 3.3% October core PCE leave too little evidence for the Fed to back away from further tightening.**",
-    "fullContent": "**November CPI fell 0.1% as expected, while 2.9% annual core CPI and 3.3% October core PCE leave too little evidence for the Fed to back away from further tightening.**\n\n**Gasoline fell 8.6%**, driving the headline decline. Monthly core CPI slowed to 0.2% from 0.3%, while shelter rose 0.4%. As with [**cheaper oil**](/i/132), headline relief leaves [**sticky core PCE**](/i/125) and the [**Fed’s higher rate path**](/i/137) in focus.\n\n**December 23 PCE** is the next test. Softer services inflation and a lower 2-year yield would make adding duration-sensitive risk more attractive.",
+    "summary": "**November CPI fell 0.1% as expected, but 2.9% annual core CPI and 3.3% October core PCE keep the Fed’s inflation constraint in place.**",
+    "fullContent": "**November CPI fell 0.1% as expected, but 2.9% annual core CPI and 3.3% October core PCE keep the Fed’s inflation constraint in place.** An **8.6% drop in gasoline** drove headline relief. Monthly core CPI eased from 0.3% to 0.2%, while shelter rose 0.4%. After the [**Fed raised its 2027 path**](/i/137), softer services inflation in the next PCE release and a lower 2-year yield are the tests for adding rate-sensitive risk.",
     "chartPath": "/charts/Story Line/inflation-remain-elevated_2026-12-12.svg",
     "chartHeight": "700",
     "publishedAt": "2026-12-12T13:10-05:00",
@@ -2219,8 +2219,8 @@
     ],
     "date": "12-12-2026",
     "publishedAt": "2026-12-12T13:11-05:00",
-    "summary": "**The dollar gained 0.5% as 2s10s narrowed from 22 bp to 14 bp, leaving a bid for dollars even as long Treasury yields fell.**",
-    "fullContent": "**The dollar gained 0.5% as 2s10s narrowed from 22 bp to 14 bp, leaving a bid for dollars even as long Treasury yields fell.**\n\nThe **10-year fell 13 bp versus 5 bp for the 2-year**. [**Weak hiring**](/i/131) weighed on long yields while the [**Fed’s higher 2027 path**](/i/137) and [**persistent core inflation**](/i/125) helped keep the front end firm. Thursday’s selloff lifted DXY 1.1%.\n\n**Keep the tactical dollar bias above 105.** A sustained break below 105 alongside a 2-year-led Treasury rally would reverse it.",
+    "summary": "**The dollar gained 0.5% as Treasuries bull flattened, with the 10-year yield down 13 bp and the 2-year down 5 bp.**",
+    "fullContent": "**The dollar gained 0.5% as Treasuries bull flattened, with the 10-year yield down 13 bp and the 2-year down 5 bp.** The **2s10s spread narrowed from 22 bp to 14 bp** as the long end led the rally. The [**higher Fed path**](/i/137) helped anchor the front end as the equity selloff added to dollar demand. Keep a tactical dollar bias above **105** and reassess if DXY breaks below it as the 2-year leads a Treasury rally.",
     "chartPath": "/charts/Currencies/dollar-firms-long-end-leads_2026-12-12.svg",
     "sources": [
       {
@@ -2253,8 +2253,8 @@
     ],
     "date": "12-12-2026",
     "publishedAt": "2026-12-12T13:12-05:00",
-    "summary": "**The S&P 500 lost 3.2% on the week, and with only one quarter of its members above their 20-day averages, Friday’s rebound leaves us light on equity risk.**",
-    "fullContent": "**The S&P 500 lost 3.2% on the week, and with only one quarter of its members above their 20-day averages, Friday’s rebound leaves us light on equity risk.**\n\nFriday’s **0.28% bounce** retraced little of Thursday’s 2.91% loss. Wider high-yield spreads reinforce the [**growth risk behind the selloff**](/i/134), while [**Nvidia’s lag**](/i/136) and [**dollar strength**](/i/139) limit conviction in the rebound.\n\n**Keep tactical Nasdaq exposure light.** Add risk above **7,258** with broader participation and tighter credit. Below **7,047**, wider spreads favor reducing exposure.",
+    "summary": "**The S&P 500 fell 3.2% on the week, and only one quarter of its members traded above their 20-day averages.**",
+    "fullContent": "**The S&P 500 fell 3.2% on the week, and only one quarter of its members traded above their 20-day averages.** Friday’s **0.28% rebound** recovered little of Thursday’s 2.91% loss. Wider credit spreads reinforce [**growth concerns**](/i/134), while [**Nvidia’s lag**](/i/136) and [**dollar strength**](/i/139) limit conviction. Keep Nasdaq exposure light until the S&P 500 reclaims **7,258** with stronger breadth and tighter credit. A break below **7,047** with spreads still widening favors cutting risk.",
     "chartPath": "/charts/Equities/the-equity-rebound-still-needs-breadth_2026-12-12.svg",
     "sources": [
       {
@@ -2296,8 +2296,8 @@
     ],
     "date": "12-12-2026",
     "publishedAt": "2026-12-12T13:13-05:00",
-    "summary": "**Lower real yields buy equities some valuation relief into year-end, while a firm dollar and wider credit spreads favor light equity exposure and patience on gold.**",
-    "fullContent": "**Lower real yields buy equities some valuation relief into year-end, while a firm dollar and wider credit spreads favor light equity exposure and patience on gold.**\n\nReal yields accounted for **11 bp of the 13 bp drop** in the 10-year, while high-yield spreads widened **21 bp**. That leaves the [**equity rebound**](/i/140) fragile. The [**higher Fed path**](/i/137) helps explain why the dollar held firm as long yields fell.\n\n**Equities** need a reclaim of **7,258**, broader participation, and tighter credit. **Gold** can retest **$3,835** if [**DXY breaks below 105**](/i/139) and real yields hold below **2.8%**.",
+    "summary": "**Lower real yields ease some pressure on equity valuations, but a firm dollar and wider credit spreads favor light equity exposure and patience on gold into year-end.**",
+    "fullContent": "**Lower real yields ease some pressure on equity valuations, but a firm dollar and wider credit spreads favor light equity exposure and patience on gold into year-end.** Real yields drove 11 bp of the 13 bp fall in the 10-year while high-yield spreads widened 21 bp. Add equity risk if the [**S&P 500 reclaims 7,258**](/i/140) with better breadth and tighter credit. Gold can retest **$3,835** if [**DXY breaks below 105**](/i/139) and real yields hold below **2.8%**.",
     "chartPath": "/charts/Equities/year-end-equities-need-more-than-lower-yields_2026-12-12.svg",
     "sources": [
       {
