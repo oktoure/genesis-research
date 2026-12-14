@@ -2327,5 +2327,23 @@
       "catalyst": "Cooler core PCE weakens the dollar and front end while credit and breadth improve.",
       "invalidation": "Wider credit spreads weaken the equity base case. A break below $3,640 delays adding gold."
     }
+  },
+  {
+    "id": 144,
+    "date": "13-12-2026",
+    "category": "Story Line",
+    "categoryColor": "bg-slate-800",
+    "title": "Tighter Financial Conditions Threaten Growth and Dollar Support",
+    "summary": "**Tighter financial conditions threaten growth, while softer activity and moderating Treasury yields could erode dollar support and weaken its momentum.**",
+    "fullContent": "**Tighter financial conditions threaten growth, while softer activity and moderating Treasury yields could erode dollar support and weaken its momentum.**\n\nTighter financial conditions threaten growth, while softer activity and moderating Treasury yields could erode dollar support and weaken its momentum.",
+    "chartPath": "/charts/Story Line/tighter-financial-conditions-threaten-growth-and-dollar-support_2026-12-13.svg",
+    "chartHeight": "350",
+    "publishedAt": "2026-12-13T21:54-05:00",
+    "storyType": "Financial Conditions",
+    "relatedIds": [
+      139,
+      138,
+      137
+    ]
   }
 ]
