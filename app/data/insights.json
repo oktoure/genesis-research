@@ -1918,14 +1918,13 @@
     "categoryColor": "bg-slate-800",
     "title": "Labor Market Cracks — Hawkish Fed Pricing at Risk",
     "summary": "**November’s payroll contraction has made the equity rebound more vulnerable to a growth scare, even with the December hike priced.**",
-    "fullContent": "**November’s payroll contraction has made the equity rebound more vulnerable to a growth scare, even with the December hike priced.** Payrolls missed consensus by more than 80,000 and the lower unemployment rate came with weaker participation. The reversal from the [**earlier hiring rebound**](/i/128) challenges the case for sustained tightening. The immediate equity risk is weaker hiring feeding into earnings while the policy rate stays restrictive. The [**stock–yield relationship**](/i/134) is the market test. If the 10-year leads Treasury yields lower while equities fall, the curve is bull flattening and investors are pricing growth risk. A bull steepener requires the 2-year to fall faster, which would indicate the front end is finally pricing a softer Fed path.",
+    "fullContent": "**November’s payroll contraction has made the equity rebound more vulnerable to a growth scare, even with the December hike priced.** Payrolls missed consensus by more than 80,000 and the lower unemployment rate came with weaker participation. The reversal from the [**earlier hiring rebound**](/i/128) challenges the case for sustained tightening. The immediate equity risk is weaker hiring feeding into earnings while the policy rate stays restrictive. The **stock–yield relationship** is the market test. If the 10-year leads Treasury yields lower while equities fall, the curve is bull flattening and investors are pricing growth risk. A bull steepener requires the 2-year to fall faster, which would indicate the front end is finally pricing a softer Fed path.",
     "chartPath": "/charts/Story Line/labor-market-cracks-hawkish-fed-pricing-at-risk_2026-12-06.svg",
     "chartHeight": "700",
     "publishedAt": "2026-12-06T15:01-05:00",
     "storyType": "Financial Conditions",
     "relatedIds": [
       128,
-      134,
       129,
       119
     ],
@@ -1957,7 +1956,7 @@
     "categoryColor": "bg-slate-800",
     "title": "Cheaper Oil, Tighter Financial Conditions",
     "summary": "**Cheaper oil is lowering breakevens, while higher real yields leave financial conditions restrictive for equities.**",
-    "fullContent": "**Cheaper oil is lowering breakevens, while higher real yields leave financial conditions restrictive for equities.** Nominal yields rose as the [**inflation premium**](/i/107) fell, raising the real cost of capital. That combination puts pressure on valuations just as [**weaker hiring**](/i/131) threatens the earnings outlook. There are two ways for long yields to come down from here. A dovish repricing alongside resilient activity would ease conditions. A long-end rally accompanied by [**equity weakness**](/i/134) would signal that investors are discounting weaker demand. The distinction matters for adding exposure. Softer core inflation and a fall in front-end yields would give equities more meaningful relief.",
+    "fullContent": "**Cheaper oil is lowering breakevens, while higher real yields leave financial conditions restrictive for equities.** Nominal yields rose as the [**inflation premium**](/i/107) fell, raising the real cost of capital. That combination puts pressure on valuations just as [**weaker hiring**](/i/131) threatens the earnings outlook. There are two ways for long yields to come down from here. A dovish repricing alongside resilient activity would ease conditions. A long-end rally accompanied by **equity weakness** would signal that investors are discounting weaker demand. The distinction matters for adding exposure. Softer core inflation and a fall in front-end yields would give equities more meaningful relief.",
     "chartPath": "/charts/Story Line/rising-real-yields-disinflation-meets-financial-tightening_2026-12-05.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-06T16:53-05:00",
@@ -1965,7 +1964,6 @@
     "relatedIds": [
       107,
       131,
-      134,
       114,
       119
     ],
@@ -2142,7 +2140,7 @@
     "categoryColor": "bg-slate-800",
     "title": "The Fed Raises the Bar for a Pause",
     "summary": "**The Fed’s expected 25 bp hike took rates to 4.00–4.25%, and the end-2027 median rose to 4.6% from 4.1% in September.**",
-    "fullContent": "**The Fed’s expected 25 bp hike took rates to 4.00–4.25%, and the end-2027 median rose to 4.6% from 4.1% in September.** The revised path raised the hurdle for a pause. The [**November CPI release**](/i/138) then showed higher annual core inflation despite gasoline-led headline relief. The combination keeps pressure on the front end while [**softer hiring**](/i/131) gives the long end room to rally. That is the setup for a [**bull flattening**](/i/139) if the 10-year falls faster. Our base case is that weaker growth makes the higher path difficult to deliver. A 2-year-led rally would be the first sign that markets are pricing out further hikes.",
+    "fullContent": "**The Fed’s expected 25 bp hike took rates to 4.00–4.25%, and the end-2027 median rose to 4.6% from 4.1% in September.** The revised path raised the hurdle for a pause. The [**November CPI release**](/i/138) then showed higher annual core inflation despite gasoline-led headline relief. The combination keeps pressure on the front end while [**softer hiring**](/i/131) gives the long end room to rally. That is the setup for a **bull flattening** if the 10-year falls faster. Our base case is that weaker growth makes the higher path difficult to deliver. A 2-year-led rally would be the first sign that markets are pricing out further hikes.",
     "chartPath": "/charts/Story Line/fed-hike-and-2027-path_2026-12-12.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-12T13:10-05:00",
@@ -2150,7 +2148,6 @@
     "relatedIds": [
       138,
       131,
-      139,
       132,
       125
     ],
@@ -2302,8 +2299,7 @@
       134,
       140,
       139,
-      137,
-      138
+      137
     ],
     "date": "12-12-2026",
     "publishedAt": "2026-12-12T13:13-05:00",
