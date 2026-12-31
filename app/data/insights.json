@@ -2345,8 +2345,8 @@
     "category": "Story Line",
     "categoryColor": "bg-slate-800",
     "title": "The Dow Rebound Fails as Growth Risk Builds",
-    "summary": "**The Dow closed at 48,500 on December 14, below its post-CPI selloff close, as weaker growth and sticky core inflation undermined the rebound.**",
-    "fullContent": "**The Dow closed at 48,500 on December 14, below its post-CPI selloff close, as weaker growth and sticky core inflation undermined the rebound.** Cheaper oil pulled [**breakevens lower**](/i/132). The [**December Fed hike and higher rate path**](/i/137), followed by a rise in [**annual core CPI to 2.9%**](/i/138), kept policy restrictive as weekly activity cooled. Over the week, [**the dollar rose as long yields fell faster than short yields**](/i/139), while equities weakened. The joint decline in stocks and long yields supports the growth-risk thesis. We shorted the Dow into the selloff and are keeping the position light after the break. **Add only if a rebound stalls and credit spreads widen. Cover if the Dow holds above 49,149, with broader participation and tighter credit.**",
+    "summary": "**The Dow gave up an early rally and closed near 48,500 on December 14, reinforcing our decision to keep a small short as growth slowed.**",
+    "fullContent": "**The Dow gave up an early rally and closed near 48,500 on December 14, reinforcing our decision to keep a small short as growth slowed.**\n\nCheaper oil pulled [**inflation expectations**](/i/132) lower, but [**core CPI rose to 2.9%**](/i/138). With the [**Fed projecting higher rates**](/i/137), weaker growth offered little prospect of immediate policy relief. [**Long yields fell faster than short yields**](/i/139) even as stocks slipped, suggesting investors were marking down earnings prospects.\n\nWe kept the **Dow short small** after the break. Our test for the following weeks was a failed rebound alongside wider high-yield spreads before adding. A sustained move above **49,149** with broader participation and tighter spreads would have prompted us to cover.\n\n*December 31 editorial update using the December 14 U.S. close.*",
     "chartPath": "/charts/Story Line/tighter-financial-conditions-threaten-growth-and-dollar-support_2026-12-13.svg",
     "chartHeight": "350",
     "publishedAt": "2026-12-13T21:54-05:00",
@@ -2379,6 +2379,48 @@
       {
         "label": "Associated Press, December 14 U.S. market close",
         "url": "https://apnews.com/article/e3bcc15def76e6735c90f45b11f08d9e"
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "date": "31-12-2026",
+    "publishedAt": "2026-12-31T16:49-05:00",
+    "title": "U.S. Equity Uncertainty Hits a 2026 High as Policy Concerns Ease",
+    "summary": "**U.S. equity uncertainty reached a 2026 high even as broader policy uncertainty stayed below its November peak, giving us reason to wait for stronger market breadth before adding equity exposure.**",
+    "fullContent": "**U.S. equity uncertainty reached a 2026 high even as broader policy uncertainty stayed below its November peak, giving us reason to wait for stronger market breadth before adding equity exposure.**\n\nBy December 30, the 30-day average of equity-related uncertainty had risen from **149 at October-end to 473**, nearly twice its first-half peak. The 21-day policy average stood at **511**, below its November high of 561. In May 2025, both measures peaked in the same month. This time, equity concerns continued to build after the broader index peaked on November 22.\n\nThe [**December rate hike**](/i/137) and [**persistent core inflation**](/i/138) offer one explanation. If borrowing costs stay high as sales growth slows, companies face pressure on both earnings and valuations. The indexes track newspaper coverage. The monetary policy series ends in October, so it cannot establish how much of December’s move came from the Fed.\n\nThrough January, **keep U.S. equities slightly underweight**. After the [**failed Dow rebound**](/i/144), we would return to benchmark weight if [**more stocks join the rally**](/i/140) and high-yield spreads narrow for two consecutive weeks. Trim further if the Dow breaks its December low and spreads widen.",
+    "category": "Volatility & Uncertainty",
+    "categoryColor": "bg-indigo-600",
+    "chartPath": "/charts/Volatility & Uncertainty/us-equity-uncertainty_2026-12-31.svg",
+    "chartHeight": "545",
+    "relatedIds": [
+      137,
+      138,
+      144,
+      140
+    ],
+    "actionView": {
+      "horizon": "Tactical",
+      "stance": "Slightly underweight U.S. equities through January.",
+      "catalyst": "Trim on a break of the December Dow low with wider spreads.",
+      "invalidation": "Return to benchmark after two weeks of broader participation and narrower spreads."
+    },
+    "sources": [
+      {
+        "label": "Baker, Bloom and Davis via FRED, GEPUCURRENT",
+        "url": "https://fred.stlouisfed.org/series/GEPUCURRENT"
+      },
+      {
+        "label": "Baker, Bloom and Davis via FRED, USEPUINDXD",
+        "url": "https://fred.stlouisfed.org/series/USEPUINDXD"
+      },
+      {
+        "label": "Baker, Bloom and Davis via FRED, WLEMUINDXD",
+        "url": "https://fred.stlouisfed.org/series/WLEMUINDXD"
+      },
+      {
+        "label": "Baker, Bloom and Davis via FRED, EPUMONETARY",
+        "url": "https://fred.stlouisfed.org/series/EPUMONETARY"
       }
     ]
   }
