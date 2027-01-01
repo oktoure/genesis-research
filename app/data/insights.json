@@ -2492,14 +2492,14 @@
     "category": "Fixed Income",
     "categoryColor": "bg-blue-700",
     "title": "Higher Real Yields and a Volatility Spike Tighten Financing Conditions",
-    "summary": "**The year-end Treasury sell-off hit borrowers twice as real rates rose and a late surge in bond volatility made protection against another jump in yields more expensive.**",
-    "fullContent": "**The year-end Treasury sell-off hit borrowers twice as real rates rose and a late surge in bond volatility made protection against another jump in yields more expensive.**\n\nOf the [**37 bp rise in the 10-year**](/i/147) from December 15 to 31, **24 bp came from real yields** and 13 bp from inflation compensation. Even if [**inflation pressure eases**](/i/138), borrowers still face a 3.01% real Treasury yield. MOVE, a gauge of implied Treasury volatility, fell to 83 on December 24, then jumped to **100** by year-end.\n\nThat combination raises the cost of waiting for cheaper funding. Into January, **keep rate hedges in place** on planned borrowing. We would ease those hedges if [**real yields retreat**](/i/141) below 2.90% and MOVE settles below 90.",
+    "summary": "**Cheaper gasoline brought little relief to borrowers as real yields, inflation compensation and the cost of hedging interest rates all rose into year-end.**",
+    "fullContent": "**Cheaper gasoline brought little relief to borrowers as real yields, inflation compensation and the cost of hedging interest rates all rose into year-end.**\n\nGasoline pulled [**November headline CPI**](/i/138) down 0.1% for the month. Core prices still rose 0.2%. Annual inflation stood at **3.7%**, and annual core CPI climbed from 2.6% in September to **2.9%**. With core PCE inflation at 3.4%, the [**Fed has little room to cut**](/i/137).\n\nFrom December 15 to 31, real yields accounted for **24 bp** of the [**37 bp rise in the 10-year**](/i/147). Inflation compensation added 13 bp. MOVE jumped from 83 to 100 in the final week.\n\n**Keep January borrowing hedged.** Ease protection if the 10-year real yield holds below 2.90% and MOVE falls below 90.",
     "chartPath": "/charts/Fixed Income/real-yields-and-rate-volatility_2027-01-01.svg",
     "chartHeight": "459",
     "relatedIds": [
-      147,
       138,
-      141
+      137,
+      147
     ],
     "actionView": {
       "horizon": "Tactical",
@@ -2523,6 +2523,14 @@
       {
         "label": "ICE BofA MOVE Index via TradingView",
         "url": "https://www.tradingview.com/symbols/TVC-MOVE/"
+      },
+      {
+        "label": "BLS, November CPI",
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+      },
+      {
+        "label": "BEA, November PCE",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
       }
     ]
   }
