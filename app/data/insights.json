@@ -2382,9 +2382,9 @@
     "id": 145,
     "date": "31-12-2026",
     "publishedAt": "2026-12-31T16:49-05:00",
-    "title": "Rising U.S. Policy Uncertainty Puts the Dow Rebound at Risk",
-    "summary": "**U.S. policy uncertainty nearly doubled from late October into year-end, and equity uncertainty rose even faster, leaving us cautious about buying the next Dow rebound.**",
-    "fullContent": "**U.S. policy uncertainty nearly doubled from late October into year-end, and equity uncertainty rose even faster, leaving us cautious about buying the next Dow rebound.**\n\nA geopolitical shock can fade before it hits profits. A slowdown with borrowing costs still high is harder to shrug off. With [**inflation proving sticky**](/i/138), the Fed has less room to cut. Slower sales could hit earnings before lower rates offer relief.\n\nAfter the [**failed Dow rebound**](/i/144), we enter January **slightly underweight U.S. equities**. Let a narrow rally pass. Trim further if the Dow breaks its December low as credit spreads widen. Return to benchmark after two weeks of [**broader participation**](/i/140) and tighter high-yield spreads.",
+    "title": "Rising Policy Uncertainty Clouds the S&P 500 Recovery",
+    "summary": "**U.S. policy uncertainty nearly doubled from late October into year-end, and equity uncertainty rose even faster, leaving us cautious about buying the next S&P 500 rebound.**",
+    "fullContent": "**U.S. policy uncertainty nearly doubled from late October into year-end, and equity uncertainty rose even faster, leaving us cautious about buying the next S&P 500 rebound.**\n\nA geopolitical shock can fade before it hits profits. A [**slowdown with borrowing costs still high**](/i/144) is harder to shrug off. With [**inflation proving sticky**](/i/138), the Fed has less room to cut. Slower sales could hit earnings before lower rates offer relief.\n\nThe [**S&P 500’s November rebound failed**](/i/140) as renewed selling pushed the index below its 50-week moving average. We enter January **slightly underweight U.S. equities**. Let a narrow rally pass. Trim further if the S&P 500 breaks its December low as credit spreads widen. Return to benchmark after two weeks of broader participation and tighter high-yield spreads.",
     "category": "Volatility & Uncertainty",
     "categoryColor": "bg-indigo-600",
     "chartPath": "/charts/Volatility & Uncertainty/us-equity-uncertainty_2026-12-31.svg",
@@ -2397,7 +2397,7 @@
     "actionView": {
       "horizon": "Tactical",
       "stance": "Slightly underweight U.S. equities through January.",
-      "catalyst": "Trim on a break of the December Dow low with wider spreads.",
+      "catalyst": "Trim if the S&P 500 breaks its December low and high-yield spreads widen.",
       "invalidation": "Return to benchmark after two weeks of broader participation and narrower spreads."
     },
     "sources": [
