@@ -6,9 +6,11 @@ export const series:Record<string, typeof treasury>={147:treasury,...more} as un
 
 export default function ViewerChart({id,index,onEdition}:{id:number,index:number,onEdition:(n:number)=>void}){
  const editions=series[id];const edition=editions[index];
- const firstRevision=React.useRef(edition.revision); const initial=React.useRef(edition.revision);
+ const firstRevision=React.useRef(editions[editions.length-1].revision+"&edition="+edition.revision); const initial=React.useRef(edition.revision);
  const [mode,setMode]=React.useState('published'),[pending,setPending]=React.useState(false);
  const [step,setStep]=React.useState('1M'),[replay,setReplay]=React.useState('');
+ const [playing,setPlaying]=React.useState(false);
+ const [bounds,setBounds]=React.useState({begin:'',limit:''});
  const [width,setWidth]=React.useState(125);
  React.useEffect(()=>{if(initial.current!==edition.revision){initial.current=edition.revision;setReplay("");setPending(true);ref.current?.contentWindow?.postMessage({kind:'edition',revision:edition.revision},location.origin)}},[edition.revision]);
  const ref=React.useRef<HTMLIFrameElement>(null);
@@ -18,6 +20,8 @@ export default function ViewerChart({id,index,onEdition}:{id:number,index:number
  React.useEffect(()=>{
   function recv(e:MessageEvent){
    if(e.origin!==location.origin||e.source!==ref.current?.contentWindow)return;
+   if(e.data.kind==='playing')setPlaying(e.data.playing);
+   if(e.data.kind==='cursor'){setReplay(e.data.date);setPlaying(e.data.playing);setPending(false);setBounds({begin:e.data.begin,limit:e.data.limit})}
    if(e.data.kind==='unavailable'){setPending(false);setError('Viewer unavailable. Displaying the last loaded chart.')}
    if(e.data.kind==='ready'){setPending(false);setMode(e.data.source==='current'?'current':'published');clearInterval(poll);setRange(e.data);setStart(e.data.start);setEnd(e.data.end)}
    if(e.data.kind==='changed'){setStart(e.data.start);setEnd(e.data.end)}
@@ -32,17 +36,8 @@ export default function ViewerChart({id,index,onEdition}:{id:number,index:number
   setPending(true);setError('');setReplay('');
   ref.current?.contentWindow?.postMessage({kind,revision:edition.revision,id,local:process.env.NODE_ENV==='development'},location.origin)
  }
- function advance(dir:number){
-  const d=new Date((end||replay)+'T00:00:00Z'),day=d.getUTCDate();
-  if(step.endsWith('M')){
-   d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+dir*parseInt(step));
-   d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()))
-  }else d.setUTCDate(day+dir*(step==='2W'?14:parseInt(step)));
-  let until=d.toISOString().slice(0,10);
-  if(until>range.end)until=range.end;
-  if(until<range.first)until=range.first;
-  const from=start<until?start:range.first;
-  setReplay(until);send('dates',from,until)
+ function motion(kind:string,dir=0){
+  ref.current?.contentWindow?.postMessage({kind,step,dir},location.origin)
  }
  return <div className={large?'fixed inset-0 z-[100] overflow-auto bg-white p-4':'w-full min-w-0'}>
  <div style={{zoom:large?width/100:1,maxWidth:edition.width,margin:'auto'}}>
@@ -54,13 +49,14 @@ export default function ViewerChart({id,index,onEdition}:{id:number,index:number
  <button disabled={pending||!range.end} className={mode==='published'?'font-semibold text-slate-900':'text-blue-700'} onClick={()=>switchView('edition')}>{id===131&&index===0?'Reconstructed':'As posted'}</button>
  <button disabled={pending||!range.end} className={mode==='current'?'font-semibold text-slate-900':'text-blue-700'} onClick={()=>switchView('current')}>{pending?'Loading…':mode==='current'?'Current ↻':'Current'}</button></>}
  <span className="ml-auto">Replay</span>
- <button disabled={pending||!range.end||end<=range.first} aria-label="Step back" className="text-blue-700 disabled:opacity-30 px-1" onClick={()=>advance(-1)}>‹</button>
- <select aria-label="Replay interval" value={step} onChange={e=>setStep(e.target.value)} className="bg-transparent">{['1D','3D','2W','1M','3M','6M'].map(s=><option key={s}>{s}</option>)}</select>
- <button disabled={pending||!range.end||end>=range.end} aria-label="Step forward" className="text-blue-700 disabled:opacity-30 px-1" onClick={()=>advance(1)}>›</button>
- <span className="tabular-nums">{end}</span>
- {(replay||mode==='current')&&<span className="w-full">{replay?'Replay uses available series and may include revisions.':'Latest Viewer data.'} Analysis remains as published.</span>}
+ <button disabled={pending||!range.end||replay<=bounds.begin} aria-label="Step back" className="text-blue-700 disabled:opacity-30 px-1" onClick={()=>motion('step',-1)}>‹</button>
+ <button aria-label={playing?'Pause replay':'Play replay'} disabled={pending||!bounds.limit} className="text-blue-700 px-1" onClick={()=>motion(playing?'pause':'play')}>{playing?'Ⅱ':'▶'}</button>
+ <select aria-label="Replay interval" value={step} onChange={e=>{motion('pause');setStep(e.target.value)}} className="bg-transparent">{['1D','3D','2W','1M','3M','6M'].map(s=><option key={s}>{s}</option>)}</select>
+ <button disabled={pending||!range.end||replay>=bounds.limit} aria-label="Step forward" className="text-blue-700 disabled:opacity-30 px-1" onClick={()=>motion('step',1)}>›</button>
+ <span className="tabular-nums">{replay||end}</span>
+ {((replay&&replay<bounds.limit)||mode==='current')&&<span className="w-full">{replay&&replay<bounds.limit?'Replay uses available series and may include revisions.':'Latest Viewer data.'} Analysis remains as published.</span>}
  </div>
- {editions.length>1&&<><button aria-label="Previous edition" disabled={!index} className="text-blue-700 disabled:opacity-30" onClick={()=>onEdition(index-1)}>←</button><span>{index+1} / {editions.length}</span><button aria-label="Next edition" disabled={index===editions.length-1} className="text-blue-700 disabled:opacity-30" onClick={()=>onEdition(index+1)}>→</button>
+ {editions.length>1&&<><button aria-label="Previous edition" disabled={pending||!index} className="text-blue-700 disabled:opacity-30" onClick={()=>onEdition(index-1)}>←</button><span>{index+1} / {editions.length}</span><button aria-label="Next edition" disabled={pending||index===editions.length-1} className="text-blue-700 disabled:opacity-30" onClick={()=>onEdition(index+1)}>→</button>
  {index!==editions.length-1&&<button className="text-blue-700" onClick={()=>onEdition(editions.length-1)}>Latest</button>}</>}
  <div className="flex items-center gap-1">{['1M','3M','6M','1Y','5Y','10Y','20Y'].map(k=><button key={k} disabled={!range.end} className="rounded px-1 py-1 hover:bg-blue-50 hover:text-blue-700" onClick={()=>{
  const d=new Date(range.end+'T00:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-parseInt(k)*(k.endsWith('Y')?12:1));d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));setReplay('');send('dates',d.toISOString().slice(0,10),range.end)

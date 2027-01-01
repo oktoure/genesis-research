@@ -6,21 +6,172 @@ function figures(o){
  if(!o?.props)return [];
  return o.type==='Graph'?[o.props]:figures(o.props.children)
 }
+// The employment stack combines monthly bars with a daily spread.
+// Use one continuous calendar, including weekends, for both native graphs.
+function alignEmployment(fs){
+ if(fs.length!==2||!fs[0].figure.data.some(t=>t.type==='bar'&&/NFP/i.test(t.name)))return;
+ const [top,bottom]=fs.map(f=>f.figure);
+ const lower=bottom.layout.xaxis;
+ const day=x=>String(x).slice(0,10);
+ const first=[top,bottom].map(f=>day(f.layout.xaxis.categoryarray[0])).sort()[0];
+ const last=[top,bottom].map(f=>day(f.layout.xaxis.categoryarray.at(-1))).sort().at(-1);
+ const start=day(lower.categoryarray[Math.ceil(lower.range[0])]);
+ const calendar=[];
+ for(let ms=Date.parse(first);ms<=Date.parse(last);ms+=86400000)calendar.push(new Date(ms).toISOString().slice(0,10));
+ const left=calendar.indexOf(start),right=calendar.length-1;
+ const ticks=lower.tickvals.map(day);
+ for(const f of [top,bottom]){
+  Object.assign(f.layout.xaxis,{categoryorder:'array',categoryarray:calendar.slice(),
+   range:[left-.1,right+Math.max(14,(right-left)*.05)],autorange:false,
+   tickvals:ticks.slice(),ticktext:lower.ticktext.slice(),showticklabels:f===bottom});
+  let index=0;
+  for(const t of f.data){
+   if(t.x)t.x=t.x.map(day);
+   if(t.type==='bar'){t.width=11;t.offset=index++===0?-11:0}
+  }
+ }
+ top.layout.margin.b=bottom.layout.margin.b-12;
+}
 window.fetch=async(input,opts)=>{
  const url=new URL(typeof input==='string'?input:input.url,location.href);
  if(url.pathname.endsWith('/_dash-dependencies'))return new Response('[]',{headers:{'Content-Type':'application/json'}});
  if(url.pathname.endsWith('/_dash-layout')&&/^[a-f0-9]{20}$/.test(version)){
  const r=await original('/native/'+version+'.json');
- count=figures(await r.clone().json()).length;return r}
+ const obj=await r.json(),fs=figures(obj);
+ count=fs.length;alignEmployment(fs);
+ return new Response(JSON.stringify(obj),{headers:{'Content-Type':'application/json'}})}
  return original(input,opts)
 };
 const charts=()=>Array.from(document.querySelectorAll('.js-plotly-plot')).filter(p=>p._fullLayout);
 const tell=(kind,data={})=>parent.postMessage({kind,...data},location.origin);
 const labels=p=>p._fullLayout.xaxis._categories.map(x=>String(x).slice(0,10));
 function save(p){
+ p.series=readSeries(p._fullData);p.frameX=p.series.map(t=>t.x);
  p.saved=structuredClone(p.layout);
  p.dates=labels(p);
  p.points=p._fullData.map(t=>({axis:t.yaxis,values:Array.from(t.x||[],(x,i)=>[String(x).slice(0,10),t.y?.[i]])}));
+}
+// Keep the coordinate system separate from the observations at the playhead.
+let playhead='', horizon='', viewStart='', viewEnd='', playing=false, timer;
+const lastDate=ps=>ps.flatMap(p=>p.series.map(t=>t.end||t.x.at(-1)?.slice(0,10)||'')).sort().at(-1);
+function readSeries(data){
+ return data.map(t=>{
+  let y=t.y||[];
+  if(y.bdata){
+   if(y.dtype!=='f8')throw Error('Unexpected numeric encoding');
+   y=new Float64Array(Uint8Array.from(atob(y.bdata),c=>c.charCodeAt(0)).buffer)
+  }
+  return {x:Array.from(t.x||[]),y:Array.from(y)}
+ })
+}
+function cutoff(xs,date){
+ let l=0,r=xs.length;
+ while(l<r){const m=(l+r)>>1;if(xs[m].slice(0,10)<=date)l=m+1;else r=m}
+ return l
+}
+function stop(){
+ clearTimeout(timer);playing=false;tell('playing',{playing})
+}
+function setCursor(date){
+ playhead=date;
+ tell('cursor',{date,playing,limit:viewEnd,begin:viewStart})
+}
+function mask(p,date){
+ const x=p._fullLayout.xaxis;
+ const right=cutoff(p.dates,date)-.5;
+ const px=Math.max(0,Math.min(x._length+3,x.l2p(right)));
+ return 'polygon(-4px -4px,'+px+'px -4px,'+px+'px 2000px,-4px 2000px)'
+}
+async function sweep(ps,from,to){
+ if(!from||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return [];
+ const animations=ps.flatMap(p=>Array.from(p.querySelectorAll('.scatterlayer,.barlayer'),node=>
+ node.animate([{clipPath:mask(p,from)},{clipPath:mask(p,to)}],{duration:playing?290:480,fill:'forwards',easing:'linear'})));
+ await Promise.all(animations.map(a=>a.finished.catch(()=>{})));
+ return animations
+}
+async function draw(ps,date){
+ await Promise.all(ps.map(p=>{
+  const y=[],indices=[];
+  p.series.forEach((t,i)=>{
+   if(!t.x.length)return;
+   const n=cutoff(t.x,date);
+   y.push(t.y.map((v,j)=>j<n?v:null));indices.push(i)
+  });
+    const data=p.data.map((t,i)=>indices.includes(i)?{...t,y:y[indices.indexOf(i)]}:t);
+  const layout={...p.layout};
+  for(const key of ['xaxis','yaxis','yaxis2']){
+   const axis=p._fullLayout[key];
+   if(axis)layout[key]={...p.layout[key],type:axis.type,autorange:false,range:axis.range.slice()}
+  }
+  return Plotly.react(p,data,layout,p._context)
+ }))
+}
+async function reveal(date,replacement,rev){
+ if(busy)return;
+ busy=true;
+ const ps=charts(),from=playhead;
+ let animations=[];
+ try{
+  if(replacement){
+   ps.forEach((p,i)=>{p.series=replacement[i];p.points=p.series.map((t,j)=>({axis:p._fullData[j].yaxis,values:t.x.map((x,n)=>[x.slice(0,10),t.y[n]])}))});
+   horizon=lastDate(ps);current=rev;
+   viewEnd=[horizon,ps[0].windowEnd].sort()[0];date=viewEnd
+  }
+  if(date<from)animations=await sweep(ps,from,date);
+  await draw(ps,date);
+  if(date>from)animations=await sweep(ps,from,date);
+  setCursor(date)
+ }catch(err){stop();tell('unavailable');console.error(err)}
+ finally{animations.forEach(a=>a.cancel());busy=false}
+}
+function stepDate(date,step,dir){
+ const d=new Date(date+'T00:00:00Z'),day=d.getUTCDate();
+ if(step.endsWith('M')){
+  const monthEnd=day===new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+  d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+dir*parseInt(step));
+  const max=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+  d.setUTCDate(monthEnd?max:Math.min(day,max))
+ }else d.setUTCDate(day+dir*(step==='2W'?14:parseInt(step)));
+ const next=d.toISOString().slice(0,10);
+ return next>viewEnd?viewEnd:next<viewStart?viewStart:next
+}
+async function run(step){
+ if(!playing)return;
+ if(playhead>=viewEnd)return stop();
+ await reveal(stepDate(playhead,step,1));
+ if(playing)timer=setTimeout(()=>run(step),90)
+}
+async function switchEdition(revision){
+ const id=++request;
+ stop();
+ try{
+  const response=await original('/native/'+revision+'.json');
+  if(!response.ok)throw Error();
+  const fs=figures(await response.json()),ps=charts();alignEmployment(fs);
+  if(id!==request)return;
+  if(fs.length!==ps.length)throw Error();
+  const series=fs.map(({figure},i)=>{
+   if(figure.data.length!==ps[i].series.length)throw Error();
+   return readSeries(figure.data).map((t,j)=>{
+    const frame=ps[i].frameX[j];
+    if(!frame.length)return t;
+    const byDay=new Map(t.x.map((x,k)=>[x.slice(0,10),t.y[k]]));
+    const exact=new Map(t.x.map((x,k)=>[x,t.y[k]]));
+    const end=t.x.at(-1)?.slice(0,10);
+    return {x:frame,y:frame.map(x=>exact.get(x)??byDay.get(x.slice(0,10))??null),end}
+   })
+  });
+  await reveal('',series,revision)
+ }catch{tell('unavailable')}
+}
+
+function windowDates(start,end){
+ const ps=charts();
+ horizon=lastDate(ps);
+ viewStart=start||ps[0].dates[Math.max(0,Math.ceil(ps[0].saved.xaxis.range[0]))];
+ ps[0].windowEnd=end||ps.map(p=>p.dates.at(-1)).sort().at(-1);
+ viewEnd=horizon<ps[0].windowEnd?horizon:ps[0].windowEnd;
+ setCursor(viewEnd)
 }
 function ready(){
  const p=charts()[0],d=p.dates;
@@ -28,6 +179,7 @@ function ready(){
 }
 async function change(start,end){
  if(busy)return;
+ stop();
  const plans=charts().map(p=>{
  const d=p.dates,a=d.findIndex(x=>x>=start),b=d.findLastIndex(x=>x<=end);
  const patch={};
@@ -36,12 +188,13 @@ async function change(start,end){
  return [p,patch]}
  if(b<0)return null;
  const bars=p._fullData.some(t=>t.type==='bar');
+ const shared=charts()[0]._fullData.some(t=>t.type==='bar'&&/NFP/i.test(t.name));
  if(a<0||b<a){
  patch['xaxis.range']=[b-.6,b+.48];patch['xaxis.tickvals']=[p._fullLayout.xaxis._categories[b]];patch['xaxis.ticktext']=[d[b]];
  return [p,patch]}
  if(end<d.at(-1))patch.annotations=p.saved.annotations?.filter(a=>!/^(genesis-chart-chat|viewer-chat-)/.test(a.name));
  const ticks=Array.from({length:Math.min(6,b-a+1)},(_,i)=>a+Math.round(i*(b-a)/Math.max(1,Math.min(5,b-a))));
- patch['xaxis.range']=[a-(bars?.5:.1),b+(b<d.length-1?.49:Math.max(.5,.055*(b-a)))];
+ patch['xaxis.range']=shared?[a-.1,b+(b<d.length-1?.49:Math.max(14,.055*(b-a)))]:[a-(bars?.5:.1),b+(b<d.length-1?.49:Math.max(.5,.055*(b-a)))];
  patch['xaxis.tickvals']=ticks.map(i=>p._fullLayout.xaxis._categories[i]);
  patch['xaxis.ticktext']=ticks.map(i=>new Date(d[i]+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',...(end.slice(0,4)===start.slice(0,4)?{day:'numeric'}:{year:'numeric'})}));
  let primary;
@@ -61,7 +214,7 @@ async function change(start,end){
  });
  if(plans.some(x=>!x))return tell('range-error');
  busy=true;
- try{await Promise.all(plans.map(([p,patch])=>Plotly.relayout(p,patch)));if(start)tell('changed',{start,end});else ready()}finally{busy=false}
+ try{if(playhead<horizon)await draw(charts(),horizon);await Promise.all(plans.map(([p,patch])=>Plotly.relayout(p,patch)));windowDates(start,end);if(start)tell('changed',{start,end});else ready()}finally{busy=false}
 }
 async function download(){
  const frame=document.querySelector('.viewer-native-frame'),r=frame.getBoundingClientRect(),w=parseFloat(frame.style.getPropertyValue('--genesis-width')),s=w/r.width;
@@ -75,14 +228,25 @@ let current=version,request=0;
 window.addEventListener('message',async e=>{
  if(e.origin!==location.origin||e.source!==parent)return;
  const {kind,start,end,revision}=e.data;
- if(kind==='hello'&&charts()[0]?.saved)return ready(); if(kind==='reset'){selected=null;document.body.classList.remove('moving');return change();}
+ if(kind==='hello'&&charts()[0]?.saved){ready();setCursor(playhead);return}
+ if(kind==='pause')return stop();
+ if(kind==='step'||kind==='play'){
+  if(busy||!viewStart||!['1D','3D','2W','1M','3M','6M'].includes(e.data.step))return;
+  stop();
+  if(kind==='step')return reveal(stepDate(playhead,e.data.step,e.data.dir<0?-1:1));
+  playing=true;tell('playing',{playing});
+  if(playhead>=viewEnd){busy=true;try{await draw(charts(),viewStart);setCursor(viewStart)}finally{busy=false}}
+  return run(e.data.step)
+ }
+ if(kind==='edition'&&current!=='current'&&/^[a-f0-9]{20}$/.test(revision))return switchEdition(revision);
+  if(kind==='reset'){selected=null;document.body.classList.remove('moving');return change();}
  if(kind==='dates'){
  const valid=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s);
  if(!valid(start)||!valid(end)||start>end)return tell('range-error');
  return change(start,end)}
  if(kind==='svg')return download();
  if(kind==='current'||kind==='edition'&&/^[a-f0-9]{20}$/.test(revision)){
- const id=++request;
+ stop();const id=++request;
  const live=kind==='current';
  let layout;
  try{
@@ -91,7 +255,7 @@ window.addEventListener('message',async e=>{
  layout=await res.json()
  }catch{if(request===id)tell('unavailable');return}
  if(id!==request)return;
- const fs=figures(layout),ps=charts();
+ const fs=figures(layout),ps=charts();alignEmployment(fs);
  if(fs.length!==ps.length||fs.some(f=>!f.figure?.data?.some(t=>t.x?.length)))return tell('unavailable');
  if(live)for(const {figure} of fs){
  figure.layout.annotations=figure.layout.annotations?.filter(a=>!/^(genesis-chart-chat|viewer-chat-)/.test(a.name));
@@ -103,8 +267,8 @@ window.addEventListener('message',async e=>{
  await Promise.all(ps.map(async(p,i)=>{
  const {figure,config}=fs[i];
  await Plotly.react(p,figure.data,figure.layout,config);save(p);
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)p.querySelector('.cartesianlayer')?.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:420})
- }));current=live?'current':revision;ready();
+
+ }));current=live?'current':revision;windowDates();ready();
  if(live){busy=false;const all=charts();await change(all.map(q=>q.dates[Math.max(0,Math.ceil(q.saved.xaxis.range[0]))]).sort()[0],all.map(q=>q.dates.at(-1)).sort().at(-1))}
  
  }catch{tell("unavailable")}finally{busy=false}
@@ -140,8 +304,11 @@ const watch=setInterval(()=>{
  e.stopPropagation();e.preventDefault()
  },true)
  });
- ready()
+ windowDates();ready();
+ const target=new URLSearchParams(location.search).get('edition');
+ if(target&&target!==version&&/^[a-f0-9]{20}$/.test(target))switchEdition(target)
 },150);
 const style=document.createElement('style');style.textContent='.moving *{cursor:crosshair!important}.annotation .annotation-text{pointer-events:all!important;cursor:move}';document.head.append(style);
+
 
 
