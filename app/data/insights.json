@@ -2294,7 +2294,7 @@
     "category": "Equities",
     "categoryColor": "bg-purple-600",
     "storyType": "Financial Conditions",
-    "chartHeight": "700",
+    "chartHeight": "445",
     "relatedIds": [
       134,
       140,
@@ -2344,7 +2344,7 @@
     "summary": "**The Dow gave up an early rally and closed near 48,500 on December 14, reinforcing our decision to keep a small short as growth slowed.**",
     "fullContent": "**The Dow gave up an early rally and closed near 48,500 on December 14, reinforcing our decision to keep a small short as growth slowed.**\n\nCheaper oil pulled [**inflation expectations**](/i/132) lower, but [**core CPI rose to 2.9%**](/i/138). With the [**Fed projecting higher rates**](/i/137), weaker growth offered little prospect of immediate policy relief. [**Long yields fell faster than short yields**](/i/139) even as stocks slipped, suggesting investors were marking down earnings prospects.\n\nWe kept the **Dow short small** after the break. Our test for the following weeks was a failed rebound alongside wider high-yield spreads before adding. A sustained move above **49,149** with broader participation and tighter spreads would have prompted us to cover.\n\n*December 31 editorial update using the December 14 U.S. close.*",
     "chartPath": "/charts/Story Line/tighter-financial-conditions-threaten-growth-and-dollar-support_2026-12-13.svg",
-    "chartHeight": "350",
+    "chartHeight": "640",
     "publishedAt": "2026-12-13T21:54-05:00",
     "storyType": "Financial Conditions",
     "relatedIds": [
