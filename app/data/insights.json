@@ -2455,5 +2455,75 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
       }
     ]
+  },
+  {
+    "id": 147,
+    "date": "01-01-2027",
+    "publishedAt": "2027-01-01T11:13:19-05:00",
+    "category": "Fixed Income",
+    "categoryColor": "bg-blue-700",
+    "title": "The 10-Year Breaks 5% as the 2s10s Curve Steepens",
+    "summary": "**The 10-year Treasury yield climbed from 4.84% to 5.21% in the second half of December, widening its lead over the 2-year and reversing part of the earlier flattening.**",
+    "fullContent": "**The 10-year Treasury yield climbed from 4.84% to 5.21% in the second half of December, widening its lead over the 2-year and reversing part of the earlier flattening.**\n\nAfter the [**Fed’s December hike**](/i/137), the [**early rally in longer bonds**](/i/139) faded. From December 15 to 31, all four yields rose. In a **bear steepening**, the 10-year climbed 37 basis points against 31 for the 2-year, widening their spread from **17 to 23 bp**. The 5-year rose even faster, leaving the 5s30s spread 3 bp narrower.\n\nWith [**policy uncertainty rising**](/i/145), we prefer **2-year Treasuries over 10s** into January. The extra 23 bp of annual yield offers little cushion against another sell-off. Rebuild duration if the 10-year holds below 5% and the spread narrows as longer bonds rally.",
+    "chartPath": "/charts/Fixed Income/treasury-bear-steepening_2027-01-01.svg",
+    "chartHeight": "654",
+    "relatedIds": [
+      137,
+      139,
+      145
+    ],
+    "actionView": {
+      "horizon": "Tactical",
+      "stance": "Favor 2-year Treasuries over 10s in January.",
+      "catalyst": "A further rise in the 10-year relative to the 2-year favors shorter maturities.",
+      "invalidation": "Rebuild duration below 5% on the 10-year if a long-bond rally narrows 2s10s."
+    },
+    "sources": [
+      {
+        "label": "U.S. Treasury 2026 daily par yields (CSV)",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "date": "01-01-2027",
+    "publishedAt": "2027-01-01T11:13:20-05:00",
+    "category": "Fixed Income",
+    "categoryColor": "bg-blue-700",
+    "title": "Higher Real Yields and a Volatility Spike Tighten Financing Conditions",
+    "summary": "**The year-end Treasury sell-off hit borrowers twice as real rates rose and a late surge in bond volatility made protection against another jump in yields more expensive.**",
+    "fullContent": "**The year-end Treasury sell-off hit borrowers twice as real rates rose and a late surge in bond volatility made protection against another jump in yields more expensive.**\n\nOf the [**37 bp rise in the 10-year**](/i/147) from December 15 to 31, **24 bp came from real yields** and 13 bp from inflation compensation. Even if [**inflation pressure eases**](/i/138), borrowers still face a 3.01% real Treasury yield. MOVE, a gauge of implied Treasury volatility, fell to 83 on December 24, then jumped to **100** by year-end.\n\nThat combination raises the cost of waiting for cheaper funding. Into January, **keep rate hedges in place** on planned borrowing. We would ease those hedges if [**real yields retreat**](/i/141) below 2.90% and MOVE settles below 90.",
+    "chartPath": "/charts/Fixed Income/real-yields-and-rate-volatility_2027-01-01.svg",
+    "chartHeight": "459",
+    "relatedIds": [
+      147,
+      138,
+      141
+    ],
+    "actionView": {
+      "horizon": "Tactical",
+      "stance": "Maintain rate hedges on planned borrowing into January.",
+      "catalyst": "Elevated real yields and renewed rate volatility increase refinancing risk.",
+      "invalidation": "Ease hedges if the 10-year real yield falls below 2.90% and MOVE settles below 90."
+    },
+    "sources": [
+      {
+        "label": "U.S. Treasury 2026 daily par yields (CSV)",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+        "label": "U.S. Treasury 2026 daily real yields (CSV)",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+      },
+      {
+        "label": "Federal Reserve Bank of St. Louis, 10-year breakeven",
+        "url": "https://fred.stlouisfed.org/series/T10YIE"
+      },
+      {
+        "label": "ICE BofA MOVE Index via TradingView",
+        "url": "https://www.tradingview.com/symbols/TVC-MOVE/"
+      }
+    ]
   }
 ]
