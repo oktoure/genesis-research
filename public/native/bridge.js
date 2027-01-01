@@ -76,18 +76,59 @@ function setCursor(date){
  playhead=date;
  tell('cursor',{date,playing,limit:viewEnd,begin:viewStart})
 }
-function mask(p,date){
+// Leave Plotly's SVG paths mounted for the whole replay. Only move the right clip edge.
+let clipCounter=0;
+function clipLayer(node){
+ if(node.replayRect?.isConnected)return node.replayRect;
+ const svg=node.ownerSVGElement,ns=svg.namespaceURI;
+ const clip=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');
+ clip.id='replay-'+(++clipCounter);
+ clip.setAttribute('clipPathUnits','userSpaceOnUse');
+ rect.setAttribute('x','-4');rect.setAttribute('y','-4');rect.setAttribute('height','2000');
+ clip.append(rect);svg.querySelector('defs').append(clip);
+ node.setAttribute('clip-path','url(#'+clip.id+')');
+ node.replayRect=rect;
+ return rect
+}
+function showThrough(date,animated=false){
+ const duration=animated&&!matchMedia('(prefers-reduced-motion: reduce)').matches?(playing?420:320):0;
+ for(const p of charts()){
+  const edge=rightEdge(p,date);
+  for(const node of p.querySelectorAll('.barlayer,.scatterlayer')){
+   const rect=clipLayer(node),start=Number(rect.getAttribute('width')),width=edge+4;
+   cancelAnimationFrame(rect.raf);
+   const then=performance.now();
+   const frame=now=>{
+    const fraction=duration?Math.max(0,Math.min(1,(now-then)/duration)):1;
+    rect.setAttribute('width',String(start+(width-start)*fraction));
+    if(fraction<1)rect.raf=requestAnimationFrame(frame)
+   };
+   frame(then)
+  }
+  Plotly.Fx.unhover(p)
+ }
+ setCursor(date);
+ return duration
+}
+function seek(p,clientX){
+ const rect=p.querySelector('.nsewdrag').getBoundingClientRect(),axis=p._fullLayout.xaxis;
+ const ix=Math.round(axis.p2l((clientX-rect.left)/rect.width*axis._length));
+ const date=p.dates[Math.max(0,Math.min(ix,p.dates.length-1))];
+ stop();showThrough(date<viewStart?viewStart:date>viewEnd?viewEnd:date)
+}
+function rightEdge(p,date){
  const x=p._fullLayout.xaxis;
- const right=cutoff(p.dates,date)-.5;
- const px=Math.max(0,Math.min(x._length+3,x.l2p(right)));
+ const right=date>=viewEnd?x.range[1]+1:cutoff(p.dates,date)-.5;
+ return Math.max(0,Math.min(x._length+3,x.l2p(right)));
+}
+function mask(p,date){
+ const px=rightEdge(p,date);
  return 'polygon(-4px -4px,'+px+'px -4px,'+px+'px 2000px,-4px 2000px)'
 }
 async function sweep(ps,from,to){
- if(!from||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches)return [];
- const animations=ps.flatMap(p=>Array.from(p.querySelectorAll('.scatterlayer,.barlayer'),node=>
- node.animate([{clipPath:mask(p,from)},{clipPath:mask(p,to)}],{duration:playing?290:480,fill:'forwards',easing:'linear'})));
- await Promise.all(animations.map(a=>a.finished.catch(()=>{})));
- return animations
+ const duration=showThrough(to,true);
+ if(duration)await new Promise(done=>setTimeout(done,duration));
+ return []
 }
 async function draw(ps,date){
  await Promise.all(ps.map(p=>{
@@ -119,8 +160,8 @@ async function reveal(date,replacement,rev){
   }
   if(date<from)animations=await sweep(ps,from,date);
   await draw(ps,date);
-  if(date>from)animations=await sweep(ps,from,date);
-  setCursor(date)
+  if(date>from){showThrough(from);animations=await sweep(ps,from,date)}
+  showThrough(date)
  }catch(err){stop();tell('unavailable');console.error(err)}
  finally{animations.forEach(a=>a.cancel());busy=false}
 }
@@ -138,8 +179,8 @@ function stepDate(date,step,dir){
 async function run(step){
  if(!playing)return;
  if(playhead>=viewEnd)return stop();
- await reveal(stepDate(playhead,step,1));
- if(playing)timer=setTimeout(()=>run(step),90)
+ const duration=showThrough(stepDate(playhead,step,1),true);
+ if(playing)timer=setTimeout(()=>run(step),duration||420)
 }
 async function switchEdition(revision){
  const id=++request;
@@ -171,7 +212,7 @@ function windowDates(start,end){
  viewStart=start||ps[0].dates[Math.max(0,Math.ceil(ps[0].saved.xaxis.range[0]))];
  ps[0].windowEnd=end||ps.map(p=>p.dates.at(-1)).sort().at(-1);
  viewEnd=horizon<ps[0].windowEnd?horizon:ps[0].windowEnd;
- setCursor(viewEnd)
+ showThrough(viewEnd)
 }
 function ready(){
  const p=charts()[0],d=p.dates;
@@ -214,13 +255,21 @@ async function change(start,end){
  });
  if(plans.some(x=>!x))return tell('range-error');
  busy=true;
- try{if(playhead<horizon)await draw(charts(),horizon);await Promise.all(plans.map(([p,patch])=>Plotly.relayout(p,patch)));windowDates(start,end);if(start)tell('changed',{start,end});else ready()}finally{busy=false}
+ try{await Promise.all(plans.map(([p,patch])=>Plotly.relayout(p,patch)));windowDates(start,end);if(start)tell('changed',{start,end});else ready()}finally{busy=false}
 }
 async function download(){
+ stop();const date=playhead;
  const frame=document.querySelector('.viewer-native-frame'),r=frame.getBoundingClientRect(),w=parseFloat(frame.style.getPropertyValue('--genesis-width')),s=w/r.width;
  let xml='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+Math.round(r.height*s)+'">';
  for(const p of charts()){
- const box=p.getBoundingClientRect(),url=await Plotly.toImage(p,{format:'svg'});
+ const box=p.getBoundingClientRect();
+ const data=p.data.map((t,i)=>{
+  const series=p.series[i];
+  if(!series.x.length)return t;
+  const n=cutoff(series.x,date);
+  return {...t,x:series.x,y:series.y.map((v,j)=>j<n?v:null)}
+ });
+ const url=await Plotly.toImage({data,layout:structuredClone(p.layout)},{format:'svg',width:p._fullLayout.width,height:p._fullLayout.height});
  xml+='<g transform="translate('+Math.round((box.left-r.left)*s)+' '+Math.round((box.top-r.top)*s)+')">'+decodeURIComponent(url.slice(url.indexOf(',')+1))+'</g>'}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml+'</svg>'],{type:'image/svg+xml'}));a.download='Genesis-'+current+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
@@ -233,9 +282,12 @@ window.addEventListener('message',async e=>{
  if(kind==='step'||kind==='play'){
   if(busy||!viewStart||!['1D','3D','2W','1M','3M','6M'].includes(e.data.step))return;
   stop();
-  if(kind==='step')return reveal(stepDate(playhead,e.data.step,e.data.dir<0?-1:1));
+  if(kind==='step')return showThrough(stepDate(playhead,e.data.step,e.data.dir<0?-1:1),true);
   playing=true;tell('playing',{playing});
-  if(playhead>=viewEnd){busy=true;try{await draw(charts(),viewStart);setCursor(viewStart)}finally{busy=false}}
+  if(playhead>=viewEnd){
+   showThrough(viewStart);
+   timer=setTimeout(()=>run(e.data.step),160);return
+  }
   return run(e.data.step)
  }
  if(kind==='edition'&&current!=='current'&&/^[a-f0-9]{20}$/.test(revision))return switchEdition(revision);
@@ -286,7 +338,21 @@ const watch=setInterval(()=>{
  else if(ev['xaxis.range[0]']!==undefined||ev['xaxis.range']){
  const [a,b]=p.layout.xaxis.range;change(p.dates[Math.max(0,Math.ceil(a))],p.dates[Math.min(p.dates.length-1,Math.floor(b))])
  }});
+ let press=null;
+ window.addEventListener('pointerup',e=>{
+  if(!press||press.id!==e.pointerId)return;
+  const down=press;press=null;
+  if(busy||selected||Math.hypot(e.clientX-down.x,e.clientY-down.y)>4)return;
+  seek(p,e.clientX)
+ },true);
+ window.addEventListener('pointercancel',()=>{press=null});
+ p.on('plotly_beforehover',e=>{
+  if(playhead>=viewEnd)return true;
+  const rect=p.querySelector('.nsewdrag').getBoundingClientRect(),x=p._fullLayout.xaxis;
+  return (e.clientX-rect.left)/rect.width*x._length<=x.l2p(cutoff(p.dates,playhead)-.5)
+ });
  window.addEventListener('pointerdown',e=>{
+ press=null;
  const rect=p.querySelector('.nsewdrag').getBoundingClientRect();
  const hit=r=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
  if(!hit(rect))return;
@@ -300,7 +366,10 @@ const watch=setInterval(()=>{
  selected=null;document.body.classList.remove('moving')
  }else if(i>=0){
  selected={p,i};document.body.classList.add('moving')
- }else return;
+ }else{
+  if(!busy&&e.button===0&&e.isPrimary)press={id:e.pointerId,x:e.clientX,y:e.clientY};
+  return
+ }
  e.stopPropagation();e.preventDefault()
  },true)
  });

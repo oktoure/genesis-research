@@ -48,13 +48,13 @@ export default function ViewerChart({id,index,onEdition}:{id:number,index:number
  {<>
  <button disabled={pending||!range.end} className={mode==='published'?'font-semibold text-slate-900':'text-blue-700'} onClick={()=>switchView('edition')}>{id===131&&index===0?'Reconstructed':'As posted'}</button>
  <button disabled={pending||!range.end} className={mode==='current'?'font-semibold text-slate-900':'text-blue-700'} onClick={()=>switchView('current')}>{pending?'Loading…':mode==='current'?'Current ↻':'Current'}</button></>}
- <span className="ml-auto">Replay</span>
+ <span className="ml-auto" title="Click a point on the chart to start here">Replay</span>
  <button disabled={pending||!range.end||replay<=bounds.begin} aria-label="Step back" className="text-blue-700 disabled:opacity-30 px-1" onClick={()=>motion('step',-1)}>‹</button>
  <button aria-label={playing?'Pause replay':'Play replay'} disabled={pending||!bounds.limit} className="text-blue-700 px-1" onClick={()=>motion(playing?'pause':'play')}>{playing?'Ⅱ':'▶'}</button>
  <select aria-label="Replay interval" value={step} onChange={e=>{motion('pause');setStep(e.target.value)}} className="bg-transparent">{['1D','3D','2W','1M','3M','6M'].map(s=><option key={s}>{s}</option>)}</select>
  <button disabled={pending||!range.end||replay>=bounds.limit} aria-label="Step forward" className="text-blue-700 disabled:opacity-30 px-1" onClick={()=>motion('step',1)}>›</button>
  <span className="tabular-nums">{replay||end}</span>
- {((replay&&replay<bounds.limit)||mode==='current')&&<span className="w-full">{replay&&replay<bounds.limit?'Replay uses available series and may include revisions.':'Latest Viewer data.'} Analysis remains as published.</span>}
+ <span className="w-full text-[10px] text-slate-500">{playing?'Playing · Click the chart to choose a new start.':replay&&replay<bounds.limit?'Press ▶ to continue from here. Data may include revisions.':'Click the chart to choose a start, then press ▶.'}{mode==='current'?' Analysis remains as published.':''}</span>
  </div>
  {editions.length>1&&<><button aria-label="Previous edition" disabled={pending||!index} className="text-blue-700 disabled:opacity-30" onClick={()=>onEdition(index-1)}>←</button><span>{index+1} / {editions.length}</span><button aria-label="Next edition" disabled={pending||index===editions.length-1} className="text-blue-700 disabled:opacity-30" onClick={()=>onEdition(index+1)}>→</button>
  {index!==editions.length-1&&<button className="text-blue-700" onClick={()=>onEdition(editions.length-1)}>Latest</button>}</>}
