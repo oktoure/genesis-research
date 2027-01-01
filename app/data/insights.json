@@ -2418,5 +2418,42 @@
         "url": "https://fred.stlouisfed.org/series/EPUMONETARY"
       }
     ]
+  },
+  {
+    "id": 146,
+    "date": "01-01-2027",
+    "publishedAt": "2027-01-01T10:38-05:00",
+    "category": "Precious Metals",
+    "categoryColor": "bg-yellow-600",
+    "title": "Platinum Takes the Lead Again",
+    "summary": "**Platinum is pulling ahead again, gaining 11% from November 30 through December 30 as silver slipped 1.6% and gold lost 0.9%.**",
+    "fullContent": "**Platinum is pulling ahead again, gaining 11% from November 30 through December 30 as silver slipped 1.6% and gold lost 0.9%.**\n\nWashington’s new 15% tariff on refined copper shows how far governments will go to secure domestic supply. Platinum faces its own squeeze. The World Platinum Investment Council forecasts a **279,000-ounce deficit in 2027**. Yet the [**Fed’s December hike**](/i/137) makes refinancing costlier and could curb industrial demand.\n\nWith [**policy uncertainty rising**](/i/145) and [**gold sensitive to yields**](/i/130), we prefer **platinum over silver** to start 2027. Fund a small platinum position by trimming silver. Reverse the switch if an ounce of platinum buys fewer than **31 ounces of silver**, back near November’s close.",
+    "chartPath": "/charts/Precious Metals/platinum-leads-silver_2027-01-01.svg",
+    "chartHeight": "545",
+    "relatedIds": [
+      137,
+      145,
+      130
+    ],
+    "actionView": {
+      "horizon": "Tactical",
+      "stance": "Shift a small share of silver exposure into platinum.",
+      "catalyst": "A widening physical deficit would support continued platinum leadership.",
+      "invalidation": "Reverse the switch below 31 ounces of silver per ounce of platinum."
+    },
+    "sources": [
+      {
+        "label": "White House, refined copper proclamation",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/"
+      },
+      {
+        "label": "World Platinum Investment Council, Q3 2026 Platinum Quarterly",
+        "url": "https://platinuminvestment.com/files/841343/WPIC_Platinum_Quarterly_Q3_2026.pdf"
+      },
+      {
+        "label": "Federal Reserve, December 9 FOMC statement",
+        "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"
+      }
+    ]
   }
 ]
