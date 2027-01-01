@@ -186,5 +186,49 @@
       "width": 600,
       "height": 459
     }
+  ],
+  "131": [
+    {
+      "id": 131,
+      "date": "06-12-2026",
+      "category": "Story Line",
+      "categoryColor": "bg-slate-800",
+      "title": "Labor Market Cracks — Hawkish Fed Pricing at Risk",
+      "summary": "**November’s payroll contraction has made the equity rebound more vulnerable to a growth scare, even with the December hike priced.**",
+      "fullContent": "**November’s payroll contraction has made the equity rebound more vulnerable to a growth scare, even with the December hike priced.** Payrolls missed consensus by more than 80,000 and the lower unemployment rate came with weaker participation. The reversal from the [**earlier hiring rebound**](/i/128) challenges the case for sustained tightening. The immediate equity risk is weaker hiring feeding into earnings while the policy rate stays restrictive. The **stock–yield relationship** is the market test. If the 10-year leads Treasury yields lower while equities fall, the curve is bull flattening and investors are pricing growth risk. A bull steepener requires the 2-year to fall faster, which would indicate the front end is finally pricing a softer Fed path.",
+      "chartPath": "/charts/Story Line/labor-market-cracks-hawkish-fed-pricing-at-risk_2026-12-06.svg",
+      "chartHeight": "700",
+      "publishedAt": "2026-12-06T15:01-05:00",
+      "storyType": "Financial Conditions",
+      "relatedIds": [
+        128,
+        129,
+        119
+      ],
+      "actionView": {
+        "horizon": "1–3 weeks",
+        "stance": "Look for a wider 2s10s spread if the 2-year yield falls faster than the 10-year.",
+        "catalyst": "Softer Fed pricing or cooler core CPI drives a 2-year-led Treasury rally.",
+        "invalidation": "The 2-year yield stays firm or the 10-year leads the rally."
+      },
+      "sources": [
+        {
+          "label": "BLS · November 2026 employment situation",
+          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm"
+        },
+        {
+          "label": "The Wall Street Journal · Payrolls consensus and Treasury reaction",
+          "url": "https://www.wsj.com/finance/jgb-yields-rise-ahead-of-u-s-jobs-data-8ac2e1ae"
+        },
+        {
+          "label": "Reuters · Fed pricing after November payrolls",
+          "url": "https://d2233.cms.socastsrm.com/2026/12/04/fed-seen-sticking-to-rate-hike-next-week/"
+        }
+      ],
+      "reconstructed": true,
+      "revision": "139a6bc1243527ec2681",
+      "width": 600,
+      "height": 457
+    }
   ]
 }

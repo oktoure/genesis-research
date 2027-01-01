@@ -24,7 +24,7 @@ function save(p){
 }
 function ready(){
  const p=charts()[0],d=p.dates;
- tell('ready',{first:d[0],start:d[Math.max(0,Math.ceil(p.saved.xaxis.range[0]))],end:charts().map(q=>q.dates.at(-1)).sort().at(-1)})
+ tell('ready',{source:current,first:charts().map(q=>q.dates[0]).sort().at(-1),start:d[Math.max(0,Math.ceil(p.saved.xaxis.range[0]))],end:charts().map(q=>q.dates.at(-1)).sort().at(-1)})
 }
 async function change(start,end){
  if(busy)return;
@@ -34,9 +34,14 @@ async function change(start,end){
  if(!start){patch.annotations=structuredClone(p.saved.annotations||[]);
  for(const key of ['xaxis','yaxis','yaxis2'])if(p.saved[key])patch[key]=structuredClone(p.saved[key]);
  return [p,patch]}
- if(a<0||b<a)return null;
+ if(b<0)return null;
+ const bars=p._fullData.some(t=>t.type==='bar');
+ if(a<0||b<a){
+ patch['xaxis.range']=[b-.6,b+.48];patch['xaxis.tickvals']=[p._fullLayout.xaxis._categories[b]];patch['xaxis.ticktext']=[d[b]];
+ return [p,patch]}
+ if(end<d.at(-1))patch.annotations=p.saved.annotations?.filter(a=>!/^(genesis-chart-chat|viewer-chat-)/.test(a.name));
  const ticks=Array.from({length:Math.min(6,b-a+1)},(_,i)=>a+Math.round(i*(b-a)/Math.max(1,Math.min(5,b-a))));
- patch['xaxis.range']=[a-.1,b+Math.max(.3,.055*(b-a))];
+ patch['xaxis.range']=[a-(bars?.5:.1),b+(b<d.length-1?.49:Math.max(.5,.055*(b-a)))];
  patch['xaxis.tickvals']=ticks.map(i=>p._fullLayout.xaxis._categories[i]);
  patch['xaxis.ticktext']=ticks.map(i=>new Date(d[i]+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',...(end.slice(0,4)===start.slice(0,4)?{day:'numeric'}:{year:'numeric'})}));
  let primary;
@@ -47,6 +52,7 @@ async function change(start,end){
  if(date<start||date>end||!Number.isFinite(y))continue;
  lo=Math.min(lo,y);hi=Math.max(hi,y)}
  if(lo===Infinity){if(axis==='y2'&&primary&&!p.points.some(t=>t.axis===axis&&t.values.length))patch[key+'.range']=primary;continue}
+ if(bars){lo=Math.min(0,lo);hi=Math.max(0,hi)}
  const pad=(hi-lo)*.09||Math.abs(lo)*.025||.1;
  patch[key+'.range']=[lo-pad,hi+pad];patch[key+'.tickmode']='auto';patch[key+'.dtick']=null;
  if(axis==='y')primary=patch[key+'.range']
@@ -75,20 +81,33 @@ window.addEventListener('message',async e=>{
  if(!valid(start)||!valid(end)||start>end)return tell('range-error');
  return change(start,end)}
  if(kind==='svg')return download();
- if(kind==='edition'&&/^[a-f0-9]{20}$/.test(revision)){
+ if(kind==='current'||kind==='edition'&&/^[a-f0-9]{20}$/.test(revision)){
  const id=++request;
- const layout=await (await original('/native/'+revision+'.json')).json();
+ const live=kind==='current';
+ let layout;
+ try{
+ const res=await original(live?(e.data.local?'/api/current?id='+encodeURIComponent(e.data.id):'/native/current/'+encodeURIComponent(e.data.id)+'.json'):'/native/'+revision+'.json',{cache:'no-store'});
+ if(!res.ok)throw Error();
+ layout=await res.json()
+ }catch{if(request===id)tell('unavailable');return}
  if(id!==request)return;
  const fs=figures(layout),ps=charts();
- if(fs.length!==ps.length)return location.replace('?v='+revision);
+ if(fs.length!==ps.length||fs.some(f=>!f.figure?.data?.some(t=>t.x?.length)))return tell('unavailable');
+ if(live)for(const {figure} of fs){
+ figure.layout.annotations=figure.layout.annotations?.filter(a=>!/^(genesis-chart-chat|viewer-chat-)/.test(a.name));
+ const x=figure.layout.xaxis,last=x.categoryarray.length-1;
+ if(x.range[1]<last)x.range[1]=last+.05*(last-x.range[0]);
+ }
  busy=true;selected=null;
  try{
  await Promise.all(ps.map(async(p,i)=>{
  const {figure,config}=fs[i];
  await Plotly.react(p,figure.data,figure.layout,config);save(p);
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)p.querySelector('.cartesianlayer')?.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:420})
- }));current=revision;ready()
- }finally{busy=false}
+ }));current=live?'current':revision;ready();
+ if(live){busy=false;const all=charts();await change(all.map(q=>q.dates[Math.max(0,Math.ceil(q.saved.xaxis.range[0]))]).sort()[0],all.map(q=>q.dates.at(-1)).sort().at(-1))}
+ 
+ }catch{tell("unavailable")}finally{busy=false}
  }
 });
 const watch=setInterval(()=>{
