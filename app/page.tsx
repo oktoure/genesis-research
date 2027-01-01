@@ -5,6 +5,8 @@ import React, { Suspense } from 'react';
 import { InsightCopy } from './components/RichText';
 import { useRouter, useSearchParams } from 'next/navigation';
 import rawInsights from './data/insights.json';
+import ViewerChart from './components/ViewerChart';
+import {series} from './components/ViewerChart';
 import ChartZoom from './components/ChartZoom';
 
 export const dynamic = 'force-static';
@@ -78,7 +80,7 @@ function ClientHome() {
 
   // Newest-first by exact event/post time when available; legacy dates remain supported.
   const sortedInsights: Insight[] = React.useMemo(
-    () => [...rawInsights].sort((a, b) => insightTimeValue(b) - insightTimeValue(a) || b.id - a.id),
+    () => rawInsights.map(item=>series[item.id]?.at(-1)??item).sort((a, b) => insightTimeValue(b) - insightTimeValue(a) || b.id - a.id),
     []
   );
 
@@ -134,6 +136,7 @@ function ClientHome() {
   }));
 
   // Expand toggle
+  const [activeEdition,setActiveEdition]=React.useState<Record<number,number>>({});
   const [expandedId, setExpandedId] = React.useState<number | null>(null);
   const toggleExpand = (id: number) =>
     setExpandedId(prev => (prev === id ? null : id));
@@ -291,19 +294,22 @@ function ClientHome() {
         {/* INSIGHTS FEED */}
         {/* ------------------------------------------- */}
         <div id="insight-feed" className="space-y-6">
-          {pageInsights.map(insight => {
+          {pageInsights.map(original => {
+            const editions=series[original.id];
+            const editionIndex=activeEdition[original.id]??(editions?.length||1)-1;
+            const insight: Insight=editions?editions[editionIndex]:original;
             const isExpanded = expandedId === insight.id;
             const textToShow = isExpanded
               ? insight.fullContent ?? insight.summary
               : insight.summary ?? insight.fullContent;
 
-            const detailHref = `/i/${insight.id}?from=${encodeURIComponent(
+            const detailHref = `/i/${insight.id}?${editions?`edition=${editionIndex}&`:""}from=${encodeURIComponent(
               feedPath(page)
             )}`;
 
             return (
               <article
-                key={insight.id}
+                key={insight.id} id={`insight-${insight.id}`}
                 className="relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
               >
                 {/* Meta */}
@@ -343,7 +349,7 @@ function ClientHome() {
                 <div className="grid gap-6 items-start md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
                   {/* Chart */}
                   <div>
-                    {insight.chartPath ? (
+                    {editions ? <ViewerChart id={insight.id} index={editionIndex} onEdition={n=>setActiveEdition(old=>({...old,[insight.id]:n}))}/> : insight.chartPath ? (
                       <ChartZoom
                         src={insight.chartPath}
                         alt={insight.title}
@@ -436,3 +442,4 @@ function ClientHome() {
     </div>
   );
 }
+
